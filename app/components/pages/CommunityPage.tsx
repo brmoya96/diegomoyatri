@@ -116,8 +116,8 @@ export default function CommunityPage({ lang }: { lang: Lang }) {
     <div className="min-h-screen">
       <Header />
       <main className="max-w-[1200px] mx-auto px-5 md:px-6 pb-16 text-white">
-        <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-8 items-end">
-          <PageIntro kicker={tx.kicker} title={tx.title}>
+        <div className="pt-6 md:pt-10 grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-8 md:gap-12 items-center">
+          <PageIntro kicker={tx.kicker} title={tx.title} className="">
             {tx.intro}
           </PageIntro>
           <figure className="m-0">
