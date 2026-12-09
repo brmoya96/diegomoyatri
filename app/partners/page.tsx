@@ -103,10 +103,10 @@ export default function PartnersPage() {
             }}
           >
             <div
+              className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(6, minmax(0, 1fr))",
-                gap: 18,
+                gap: 12,
                 alignItems: "center",
               }}
             >
