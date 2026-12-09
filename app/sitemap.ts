@@ -1,24 +1,35 @@
 import type { MetadataRoute } from "next";
 
 import { SITE_URL } from "./lib/seo";
+import { routes, type RouteKey } from "./lib/i18n";
 
-const routes = [
-  { path: "", priority: 1 },
-  { path: "/presentacion", priority: 0.9 },
-  { path: "/resultados", priority: 0.9 },
-  { path: "/partners", priority: 0.8 },
-  { path: "/media", priority: 0.7 },
-  { path: "/coaching", priority: 0.6 },
-  { path: "/contacto", priority: 0.6 },
-  { path: "/faq", priority: 0.3 },
-  { path: "/legal", priority: 0.2 },
-];
+const priority: Record<RouteKey, number> = {
+  home: 1,
+  about: 0.9,
+  results: 0.9,
+  partners: 0.8,
+  media: 0.7,
+  coaching: 0.6,
+  contact: 0.6,
+  faq: 0.3,
+  legal: 0.2,
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map(({ path, priority }) => ({
-    url: `${SITE_URL}${path}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority,
-  }));
+  const entries: MetadataRoute.Sitemap = [];
+  for (const key of Object.keys(routes) as RouteKey[]) {
+    const r = routes[key];
+    const languages = r.es === r.en ? undefined : { "es-CL": `${SITE_URL}${r.es}`, en: `${SITE_URL}${r.en}` };
+    const paths = r.es === r.en ? [r.es] : [r.es, r.en];
+    for (const p of paths) {
+      entries.push({
+        url: `${SITE_URL}${p === "/" ? "" : p}`,
+        lastModified: new Date(),
+        changeFrequency: "monthly",
+        priority: p.startsWith("/en") ? priority[key] * 0.9 : priority[key],
+        alternates: languages ? { languages } : undefined,
+      });
+    }
+  }
+  return entries;
 }

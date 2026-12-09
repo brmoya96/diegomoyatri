@@ -3,27 +3,53 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { href, langFromPath, pathIn } from "@/app/lib/i18n";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
 
+  const pathname = usePathname() || "/";
+  const lang = langFromPath(pathname);
+  const en = lang === "en";
+
   const items = [
-    { href: "/presentacion", label: "Presentación" },
-    { href: "/partners", label: "Partners" },
-    { href: "/resultados", label: "Resultados" },
-    { href: "/coaching", label: "Coaching" },
-    { href: "/media", label: "Media" },
-    { href: "/contacto", label: "Contacto" },
+    { href: href("about", lang), label: en ? "About" : "Presentación" },
+    { href: href("partners", lang), label: "Partners" },
+    { href: href("results", lang), label: en ? "Results" : "Resultados" },
+    { href: href("coaching", lang), label: "Coaching" },
+    { href: href("media", lang), label: "Media" },
+    { href: href("contact", lang), label: en ? "Contact" : "Contacto" },
   ];
+
+  // Selector de idioma: lleva a la misma página en el otro idioma.
+  const langLink = (to: "es" | "en", label: string) => (
+    <Link
+      href={pathIn(pathname, to)}
+      hrefLang={to}
+      lang={to}
+      aria-current={lang === to ? "true" : undefined}
+      style={{
+        color: "inherit",
+        textDecoration: "none",
+        opacity: lang === to ? 1 : 0.55,
+        fontWeight: lang === to ? 600 : 400,
+      }}
+    >
+      {label}
+    </Link>
+  );
 
   return (
     <header style={{ width: "100%", position: "relative", zIndex: 50 }}>
       {/* TOP BAR (igual) */}
       <div style={{ width: "100%", padding: "14px 24px", color: "rgba(255,255,255,.75)" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", justifyContent: "space-between" }}>
-          <span>CHL | Español</span>
-          <Link href="/contacto" style={{ color: "inherit", textDecoration: "none", opacity: 0.9 }}>
-            Contacto
+          <span aria-label={en ? "Language" : "Idioma"}>
+            CHL | {langLink("es", "Español")} · {langLink("en", "English")}
+          </span>
+          <Link href={href("contact", lang)} style={{ color: "inherit", textDecoration: "none", opacity: 0.9 }}>
+            {en ? "Contact" : "Contacto"}
           </Link>
         </div>
       </div>
@@ -44,7 +70,7 @@ export default function Header() {
           <button
             className="dm-burger"
             onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            aria-label={en ? (open ? "Close menu" : "Open menu") : open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={open}
             style={{
               position: "absolute",
@@ -71,8 +97,8 @@ export default function Header() {
 
           {/* LOGO (UN SOLO LOGO, NUNCA SE DUPLICA) */}
           <Link
-            href="/"
-            aria-label="Inicio"
+            href={href("home", lang)}
+            aria-label={en ? "Home" : "Inicio"}
             style={{ display: "inline-block", transition: "opacity .2s ease" }}
             onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.85")}
             onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
