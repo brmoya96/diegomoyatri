@@ -20,7 +20,8 @@ export default function Header() {
     <header style={{ width: "100%", position: "relative", zIndex: 50 }}>
       {/* TOP BAR (igual) */}
       <div style={{ width: "100%", padding: "14px 24px", color: "rgba(255,255,255,.75)" }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", justifyContent: "flex-end" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", justifyContent: "space-between" }}>
+          <span>CHL | Español</span>
           <Link href="/contacto" style={{ color: "inherit", textDecoration: "none", opacity: 0.9 }}>
             Contacto
           </Link>
