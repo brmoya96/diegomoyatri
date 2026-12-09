@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "../lib/seo";
 import Header from "../components/Header";
+import PageIntro from "../components/PageIntro";
+import { social, podcast } from "../data/social";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  SpotifyIcon,
+  StravaIcon,
+  TikTokIcon,
+  YouTubeIcon,
+} from "../components/SocialIcons";
 
 export const metadata: Metadata = pageMetadata(
   "/media",
@@ -8,46 +18,79 @@ export const metadata: Metadata = pageMetadata(
   "Redes sociales, YouTube, Strava y el podcast de Diego Moya, triatleta profesional chileno.",
 );
 
+const icons = {
+  instagram: InstagramIcon,
+  youtube: YouTubeIcon,
+  tiktok: TikTokIcon,
+  strava: StravaIcon,
+  facebook: FacebookIcon,
+};
 
 export default function MediaPage() {
   return (
-    <div style={{ minHeight: "100vh" }}>
+    <div className="min-h-screen">
       <Header />
-      <main style={{ maxWidth: 1200, margin: "0 auto", padding: "40px 24px", color: "white" }}>
-        <h1 style={{ fontSize: 44, marginBottom: 12 }}>Media</h1>
-        <p style={{ opacity: 0.8 }}>Redes y contenido.</p>
+      <main className="max-w-[1200px] mx-auto px-5 md:px-6 pb-16 text-white">
+        <PageIntro kicker="Media" title="Sigue a Diego">
+          Carreras, entrenamientos y el día a día de un triatleta profesional.
+        </PageIntro>
 
-        <div style={{ marginTop: 28, display: "grid", gap: 12 }}>
-          {[
-            ["Instagram", "@dieg0_moya", "https://instagram.com/dieg0_moya"],
-            ["YouTube", "DiegoMoyaTRI", "https://www.youtube.com/@DiegoMoyaTRI"],
-            ["TikTok", "@dieg0_moya", "https://www.tiktok.com/@dieg0_moya"],
-            ["Facebook", "diego.moyachamorro", "https://www.facebook.com/diego.moyachamorro"],
-            ["Strava", "Diego Alonso Moya Chamorro", "https://www.strava.com/athletes/61792800?oq=diego"],
-            ["Podcast", "DSD ADENTRO PODCAST", "https://open.spotify.com/show/4wib7MD0IVxniIvl8awjAO"],
-          ].map(([label, value, href]) => (
+        {/* Redes */}
+        <ul className="list-none m-0 p-0 mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {social.map((s) => {
+            const Icon = icons[s.key];
+            return (
+              <li key={s.key}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex h-full items-start gap-4 rounded-3xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] hover:border-white/25 p-5 text-white no-underline transition-colors"
+                >
+                  <span className="grid place-items-center shrink-0 w-12 h-12 rounded-2xl bg-red-600/20 text-red-300 group-hover:bg-red-600 group-hover:text-white transition-colors">
+                    <Icon size={22} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-lg font-bold">{s.label}</span>
+                    <span className="block text-sm text-white/60 break-words">{s.handle}</span>
+                    <span className="block mt-2 text-sm leading-snug text-white/75">{s.text}</span>
+                  </span>
+                  <span className="ml-auto text-white/40 group-hover:text-white transition-colors" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Podcast */}
+        <section className="mt-14 grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-6 items-center rounded-3xl border border-white/10 bg-gradient-to-br from-green-600/15 to-white/[0.02] p-6 md:p-8">
+          <div>
+            <p className="m-0 flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-green-300">
+              <SpotifyIcon size={16} /> Podcast
+            </p>
+            <h2 className="m-0 mt-3 text-[28px] md:text-4xl font-bold tracking-tight">{podcast.name}</h2>
+            <p className="m-0 mt-3 text-white/75 leading-relaxed">Conversaciones sobre deporte y alto rendimiento.</p>
             <a
-              key={label}
-              href={href}
+              href={podcast.href}
               target="_blank"
-              rel="noreferrer"
-              style={{
-                padding: 16,
-                borderRadius: 18,
-                border: "1px solid rgba(255,255,255,.12)",
-                background: "rgba(0,0,0,.25)",
-                textDecoration: "none",
-                color: "white",
-                display: "flex",
-                justifyContent: "space-between",
-                gap: 16,
-              }}
+              rel="noopener noreferrer"
+              className="inline-flex mt-5 items-center justify-center rounded-full bg-green-600 hover:bg-green-500 px-6 py-3 text-sm font-semibold text-white no-underline transition-colors"
             >
-              <span style={{ opacity: 0.7 }}>{label}</span>
-              <strong style={{ opacity: 0.9 }}>{value}</strong>
+              Escuchar en Spotify
             </a>
-          ))}
-        </div>
+          </div>
+          <iframe
+            title={`${podcast.name} en Spotify`}
+            src={podcast.embed}
+            width="100%"
+            height="232"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            className="block w-full border-0 rounded-2xl"
+          />
+        </section>
       </main>
     </div>
   );

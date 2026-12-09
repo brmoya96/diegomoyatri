@@ -7,4 +7,8 @@ export const nextRace: {
   date: string; // ej: "11 de enero de 2027"
   place: string; // ej: "Pucón, Chile"
   link?: string; // opcional: link a la página oficial de la carrera
-} | null = null;
+} | null = {
+  name: "IRONMAN 70.3 Pucón",
+  date: "10 de enero de 2027",
+  place: "Pucón, Chile",
+};

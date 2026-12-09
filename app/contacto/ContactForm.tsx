@@ -4,15 +4,10 @@ import { useEffect, useState } from "react";
 
 const FORMSPREE_URL = "https://formspree.io/f/maqqzowz";
 
-const inputStyle = {
-  padding: "14px 16px",
-  borderRadius: 12,
-  border: "1px solid rgba(255,255,255,.14)",
-  background: "rgba(0,0,0,.35)",
-  color: "white",
-  fontSize: 16, // 16px evita que el iPhone haga zoom al escribir
-  fontFamily: "inherit",
-};
+// text-base (16px) evita que el iPhone haga zoom al escribir
+const inputClass =
+  "w-full rounded-xl border border-white/15 bg-black/35 px-4 py-3.5 text-base text-white placeholder:text-white/40 font-[inherit] outline-none focus:border-red-400 transition-colors";
+const labelClass = "grid gap-1.5 text-sm text-white/70";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -48,56 +43,49 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={onSubmit}
-      style={{
-        width: "100%",
-        maxWidth: 600,
-        padding: 24,
-        borderRadius: 18,
-        border: "1px solid rgba(255,255,255,.12)",
-        background: "rgba(0,0,0,.22)",
-        display: "grid",
-        gap: 14,
-      }}
+      className="w-full grid gap-4 rounded-3xl border border-white/10 bg-white/[0.03] p-5 md:p-7"
     >
       <input type="hidden" name="_subject" value="Nuevo mensaje desde diegomoyatri.com" />
-      <input type="text" name="name" placeholder="Nombre" required style={inputStyle} />
-      <input type="email" name="email" placeholder="Email" required style={inputStyle} />
-      <input type="tel" name="phone" placeholder="Teléfono" style={inputStyle} />
-      <textarea
-        name="message"
-        placeholder="Mensaje"
-        rows={5}
-        required
-        value={message}
-        onChange={(e) => setMessage(e.target.value)}
-        style={inputStyle}
-      />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label className={labelClass}>
+          Nombre
+          <input type="text" name="name" autoComplete="name" required className={inputClass} />
+        </label>
+        <label className={labelClass}>
+          Email
+          <input type="email" name="email" autoComplete="email" required className={inputClass} />
+        </label>
+      </div>
+      <label className={labelClass}>
+        Teléfono (opcional)
+        <input type="tel" name="phone" autoComplete="tel" className={inputClass} />
+      </label>
+      <label className={labelClass}>
+        Mensaje
+        <textarea
+          name="message"
+          rows={6}
+          required
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          className={`${inputClass} resize-y`}
+        />
+      </label>
 
       <button
         type="submit"
         disabled={status === "sending"}
-        style={{
-          marginTop: 8,
-          padding: "14px 18px",
-          borderRadius: 14,
-          border: "1px solid rgba(255,255,255,.18)",
-          background: "rgba(255,255,255,.08)",
-          color: "white",
-          cursor: status === "sending" ? "wait" : "pointer",
-          fontSize: 14,
-          letterSpacing: ".08em",
-          textTransform: "uppercase",
-        }}
+        className="mt-1 w-full sm:w-auto sm:justify-self-start rounded-full border-0 bg-red-600 hover:bg-red-500 disabled:opacity-60 px-7 py-3.5 text-sm font-semibold text-white cursor-pointer disabled:cursor-wait font-[inherit] transition-colors"
       >
         {status === "sending" ? "Enviando..." : "Enviar mensaje"}
       </button>
 
-      <p role="status" style={{ margin: 0, minHeight: 20, fontSize: 14 }}>
+      <p role="status" className="m-0 min-h-5 text-sm">
         {status === "sent" && (
-          <span style={{ color: "#86efac" }}>¡Gracias! Tu mensaje fue enviado. Te responderemos pronto.</span>
+          <span className="text-green-300">¡Gracias! Tu mensaje fue enviado. Te responderemos pronto.</span>
         )}
         {status === "error" && (
-          <span style={{ color: "#fca5a5" }}>
+          <span className="text-red-300">
             No se pudo enviar. Inténtalo de nuevo o escribe por Instagram a @dieg0_moya.
           </span>
         )}

@@ -1,4 +1,14 @@
 @tailwind base;
+
+/* El "reset" de Tailwind está apagado, así que los bordes de Tailwind
+   (border, border-l-2, divide-y) necesitan esto para verse. */
+@layer base {
+  [class*="border"],
+  [class*="divide-"] > * {
+    border-width: 0;
+    border-style: solid;
+  }
+}
 @tailwind components;
 @tailwind utilities;
 
