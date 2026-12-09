@@ -5,7 +5,7 @@ import PartnersPage from "@/app/components/pages/PartnersPage";
 export const metadata: Metadata = pageMetadata(
   "partners",
   "en",
-  "Partners",
+  "Sponsors and partners",
   "The brands that support Diego Moya: Adidas, Itaú, Subaru, Factor, Blueseventy, Alemana Sport and Socks Labs.",
 );
 

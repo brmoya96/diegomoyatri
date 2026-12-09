@@ -141,7 +141,7 @@ export default function Footer({ lang = "es" }: { lang?: Lang }) {
           {/* Marca + redes */}
           <div>
             <Link href={href("home", lang)} aria-label={tx.home} className="inline-block">
-              <Image src="/logo-diego-4.png" alt="Diego Moya" width={768} height={512} className="h-28 w-auto block -ml-7 -my-4" />
+              <Image src="/logo-diego-4.png" alt="Diego Moya" width={168} height={112} className="h-28 w-auto block -ml-7 -my-4" />
             </Link>
             <p className="m-0 mt-4 max-w-[320px] text-[15px] leading-relaxed text-white/70">
               {tx.bio}

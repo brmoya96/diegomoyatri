@@ -5,8 +5,8 @@ import ContactPage from "@/app/components/pages/ContactPage";
 export const metadata: Metadata = pageMetadata(
   "contact",
   "es",
-  "Contacto",
-  "Contacta a Diego Moya para auspicios, prensa, eventos o charlas.",
+  "Contacto para auspicios y prensa",
+  "Contacta a Diego Moya, triatleta olímpico chileno, para auspicios, prensa, eventos y charlas en colegios, clubes y empresas.",
 );
 
 export default function Page() {
