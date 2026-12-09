@@ -1,6 +1,7 @@
 "use client";
 // app/resultados/page.tsx
 import Header from "../components/Header";
+import { ranking } from "../data/ranking";
 
 const records = [
   {
@@ -32,6 +33,15 @@ const resultsByYear: Array<{
   {
     year: "2026",
     items: [
+      "Pos 16 - 2026 World Triathlon Cup Iquique - Elite Men",
+      "Pos 5 - 2026 World Triathlon Cup San Pedro de la Paz - Elite Men",
+      "Pos 20 - 2026 World Triathlon Cup Rome - Elite Men",
+      "Pos 33 - 2026 World Triathlon Championship Finals Pontevedra - Elite Men",
+      "Pos 27 - 2026 World Triathlon Championship Series London - Elite Men",
+      "Pos 13 - 2026 World Triathlon Championship Series Hamburg - Elite Men",
+      "Pos 20 - 2026 World Triathlon Championship Series Quiberon - Elite Men",
+      "Pos 10 - 2026 World Triathlon Championship Series Alghero - Elite Men",
+      "Pos 21 - 2026 World Triathlon Championship Series Samarkand - Elite Men",
       "Pos 1 Elite — Ironman 70.3 Pucón",
     ],
   },
@@ -103,6 +113,33 @@ export default function ResultadosPage() {
         <p style={{ opacity: 0.8, maxWidth: 720 }}>
           Trayectoria competitiva e hitos principales.
         </p>
+
+        {/* RANKING ACTUAL (World Triathlon) */}
+        <section style={{ marginTop: 28 }} aria-label="Ranking actual">
+          <div className="grid grid-cols-2 lg:grid-cols-4" style={{ gap: 12 }}>
+            {ranking.items.map((r) => (
+              <div
+                key={r.label}
+                style={{
+                  borderRadius: 16,
+                  border: "1px solid rgba(239,68,68,.35)",
+                  background: "rgba(239,68,68,.08)",
+                  padding: "16px 18px",
+                }}
+              >
+                <div style={{ fontSize: 34, fontWeight: 800, lineHeight: 1 }}>#{r.position}</div>
+                <div style={{ marginTop: 8, fontSize: 13, opacity: 0.8 }}>{r.label}</div>
+              </div>
+            ))}
+          </div>
+          <p style={{ margin: "10px 0 0", fontSize: 12, opacity: 0.6 }}>
+            Fuente:{" "}
+            <a href={ranking.source} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>
+              World Triathlon
+            </a>{" "}
+            · {ranking.updatedAt}
+          </p>
+        </section>
 
         {/* BLOQUE 1: RECORDS */}
         <section style={{ marginTop: 28 }}>
