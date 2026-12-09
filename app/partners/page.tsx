@@ -11,6 +11,7 @@ const partners = [
     logo: "/sponsors/adidas-w-3.png",
     text: "Adidas me acompaña en cada etapa del alto rendimiento, entregando equipamiento de competencia y entrenamiento diseñado para exigencias máximas. Compartimos una visión clara: innovar, superar límites y rendir al más alto nivel, en cada sesión y en cada carrera.",
     photo: "/partners/adidas.jpeg",
+    focus: "50% 8%", // foto vertical: encuadre arriba para que se vea la cara
     cta: { href: "https://www.adidas.cl", label: "Ver Adidas" },
   },
   {
@@ -194,7 +195,7 @@ export default function PartnersPage() {
                       fill
                       style={{
                         objectFit: "cover",
-                        objectPosition: "50% 50%",
+                        objectPosition: "focus" in p ? p.focus : "50% 50%",
                       }}
                       sizes="(max-width: 1024px) 100vw, 60vw"
                     />
