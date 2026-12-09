@@ -16,6 +16,7 @@ export const metadata: Metadata = pageMetadata(
 ------------------------------------------------------------------- */
 const LEGAL = {
   titular: "Diego Alonso Moya Chamorro",
+  responsablePlanes: "Benjamin Moya Chamorro", // quien diseña y presta los planes de TCT
   rut: "", // opcional, ej. "12.345.678-9"
   domicilio: "", // ej. "Santiago, Chile"
   email: "diegomoyatri@gmail.com",
@@ -168,7 +169,7 @@ const sections: Section[] = [
       {
         h: "Servicio",
         p: [
-          "Los planes de entrenamiento de running, ciclismo y triatlón se ofrecen bajo la marca Trimoyas Cycling Team (TCT) y los presta directamente Diego Alonso Moya Chamorro, como persona natural. El contenido de cada plan (Base, Pro o 1 a 1) es el que se describe en la página de Coaching al momento de contratar.",
+          `Los planes de entrenamiento de running, ciclismo y triatlón se ofrecen bajo la marca Trimoyas Cycling Team (TCT). Los diseña y presta directamente ${LEGAL.responsablePlanes}, como persona natural, quien es responsable de su contenido. ${LEGAL.titular} revisa los planes y aporta asesorías y consejos desde su experiencia como deportista; no es entrenador ni prescribe entrenamientos. Las consultas sobre los planes se reciben en ${LEGAL.email}. El contenido de cada plan (Base, Pro o 1 a 1) es el que se describe en la página de Coaching al momento de contratar.`,
         ],
       },
       {
@@ -221,7 +222,8 @@ const card = {
 
 export default function LegalPage() {
   const responsable = [
-    ["Responsable", LEGAL.titular],
+    ["Responsable del sitio", LEGAL.titular],
+    ["Responsable de los planes TCT", LEGAL.responsablePlanes],
     ["RUT", LEGAL.rut],
     ["Domicilio", LEGAL.domicilio],
     ["Correo", LEGAL.email],

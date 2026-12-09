@@ -53,7 +53,7 @@ const t = {
     whoTitle: "¿Quién hace qué?",
     who: [
       { name: "Benjamín Moya · Planes de entrenamiento", text: "Mi hermano Benjamín es quien tiene los estudios en entrenamiento. Él diseña, ajusta y hace el seguimiento de todos los planes de TCT." },
-      { name: "Diego Moya · Asesorías y consejos", text: "Yo no soy entrenador ni tengo estudios formales en entrenamiento, por eso no armo planes. Lo que aporto son asesorías y consejos desde más de 18 años de experiencia como deportista." },
+      { name: "Diego Moya · Asesorías y consejos", text: "Yo no soy entrenador ni tengo estudios formales en entrenamiento, por eso no armo planes. Reviso los planes y aporto asesorías y consejos desde más de 18 años de experiencia como deportista." },
     ],
     prices: "Precios mensuales en pesos chilenos.",
     writeMe: "Escríbenos",
@@ -80,7 +80,7 @@ const t = {
     whoTitle: "Who does what?",
     who: [
       { name: "Benjamín Moya · Training plans", text: "My brother Benjamín is the one with the formal training background. He designs, adjusts and follows up on every TCT plan." },
-      { name: "Diego Moya · Advice and guidance", text: "I'm not a coach and I don't have a formal degree in training, so I don't write training plans. What I bring is advice and guidance from more than 18 years of experience as an athlete." },
+      { name: "Diego Moya · Advice and guidance", text: "I'm not a coach and I don't have a formal degree in training, so I don't write training plans. I review the plans and bring advice and guidance from more than 18 years of experience as an athlete." },
     ],
     prices: "Monthly prices in Chilean pesos (CLP).",
     writeMe: "Message us",
