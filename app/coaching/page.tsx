@@ -66,6 +66,29 @@ export default function CoachingPage() {
         <p style={{ opacity: 0.8, maxWidth: 720, lineHeight: 1.6 }}>
           Running, ciclismo y triatlón, con la experiencia de Diego Moya y el equipo TCT.
         </p>
+        <a
+          href="https://www.instagram.com/tct_cycling"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 8,
+            marginTop: 16,
+            padding: "10px 16px",
+            borderRadius: 14,
+            border: "1px solid rgba(255,255,255,.2)",
+            background: "rgba(255,255,255,.06)",
+            color: "white",
+            textDecoration: "none",
+            fontSize: 14,
+          }}
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+            <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm5 5a5 5 0 1 0 .001 10.001A5 5 0 0 0 12 7Zm6-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z" />
+          </svg>
+          Síguenos en Instagram @tct_cycling
+        </a>
 
         {/* PLANES POR DISCIPLINA */}
         <div

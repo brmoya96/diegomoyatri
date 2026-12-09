@@ -81,7 +81,7 @@ export default function Footer() {
             <FooterLink href="/partners">Partners</FooterLink>
             <FooterLink href="/media">Media</FooterLink>
             <FooterLink href="/contacto">Contacto</FooterLink>
-            <FooterLink href="/legal">Legal</FooterLink>
+            <FooterLink href="/legal">Términos y privacidad</FooterLink>
           
           </div>
         </div>
