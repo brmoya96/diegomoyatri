@@ -33,8 +33,8 @@ const disciplines = [
 
 const t = {
   es: {
-    title: "Planes de entrenamiento",
-    intro: "Running, ciclismo y triatlón, con mi experiencia y el equipo TCT.",
+    title: "Planes de entrenamiento TCT",
+    intro: "Planes de running, ciclismo y triatlón de Trimoyas Cycling Team, diseñados por Benjamín Moya. Yo aporto asesorías y consejos desde mi experiencia como deportista.",
     follow: "Síguenos en Instagram @tct_cycling",
     names: { Running: "Running", Ciclismo: "Ciclismo", Triatlón: "Triatlón" } as Record<string, string>,
     perMonth: "/mes",
@@ -46,19 +46,22 @@ const t = {
     ],
     allTitle: "Todos los planes incluyen",
     included: [
-      { title: "Reunión conmigo", desc: "Conversamos directamente sobre tus objetivos y tu preparación." },
+      { title: "Plan diseñado por Benjamín Moya", desc: "Benjamín arma y ajusta tu plan según tus objetivos, tu nivel y tu tiempo disponible." },
+      { title: "Asesoría con Diego", desc: "Una conversación conmigo para compartirte consejos desde lo que he vivido como deportista: carreras, equipamiento, viajes y mentalidad." },
       { title: "Todo en Intervals.icu", desc: "Tus entrenamientos cargados en Intervals.icu, listos para tu reloj o rodillo." },
     ],
-    whoTitle: "¿Quién arma tus planes?",
-    whoText:
-      "Quiero ser transparente: no soy profesor ni tengo estudios formales en entrenamiento. Lo que te entrego son más de 18 años de experiencia como deportista, compitiendo y entrenando al más alto nivel. Cada plan lo converso y lo reviso con mi hermano, Benjamín Moya, que sí tiene los estudios.",
+    whoTitle: "¿Quién hace qué?",
+    who: [
+      { name: "Benjamín Moya · Planes de entrenamiento", text: "Mi hermano Benjamín es quien tiene los estudios en entrenamiento. Él diseña, ajusta y hace el seguimiento de todos los planes de TCT." },
+      { name: "Diego Moya · Asesorías y consejos", text: "Yo no soy entrenador ni tengo estudios formales en entrenamiento, por eso no armo planes. Lo que aporto son asesorías y consejos desde más de 18 años de experiencia como deportista." },
+    ],
     prices: "Precios mensuales en pesos chilenos.",
-    writeMe: "Escríbeme",
+    writeMe: "Escríbenos",
     doubts: "si tienes dudas sobre qué plan te conviene.",
   },
   en: {
-    title: "Training plans",
-    intro: "Running, cycling and triathlon coaching, backed by my experience and the TCT team. Plans are delivered online, so you can train with me from anywhere.",
+    title: "TCT training plans",
+    intro: "Online running, cycling and triathlon plans from Trimoyas Cycling Team, designed by Benjamín Moya. I contribute advice and guidance from my experience as an athlete.",
     follow: "Follow us on Instagram @tct_cycling",
     names: { Running: "Running", Ciclismo: "Cycling", Triatlón: "Triathlon" } as Record<string, string>,
     perMonth: "/month",
@@ -70,14 +73,17 @@ const t = {
     ],
     allTitle: "Every plan includes",
     included: [
-      { title: "A call with me", desc: "We talk one-on-one about your goals and your preparation." },
+      { title: "A plan designed by Benjamín Moya", desc: "Benjamín builds and adjusts your plan around your goals, your level and the time you have." },
+      { title: "An advisory call with Diego", desc: "A conversation with me where I share advice from my own experience as an athlete: racing, gear, travel and mindset." },
       { title: "Everything on Intervals.icu", desc: "Your workouts loaded on Intervals.icu, ready for your watch or smart trainer." },
     ],
-    whoTitle: "Who builds your plans?",
-    whoText:
-      "I want to be upfront: I'm not a certified coach and I don't have a formal degree in training. What I bring is more than 18 years of experience as an athlete, racing and training at the highest level. I discuss and review every plan with my brother, Benjamín Moya, who does have the formal training.",
+    whoTitle: "Who does what?",
+    who: [
+      { name: "Benjamín Moya · Training plans", text: "My brother Benjamín is the one with the formal training background. He designs, adjusts and follows up on every TCT plan." },
+      { name: "Diego Moya · Advice and guidance", text: "I'm not a coach and I don't have a formal degree in training, so I don't write training plans. What I bring is advice and guidance from more than 18 years of experience as an athlete." },
+    ],
     prices: "Monthly prices in Chilean pesos (CLP).",
-    writeMe: "Message me",
+    writeMe: "Message us",
     doubts: "if you're not sure which plan is right for you.",
   },
 };
@@ -125,6 +131,19 @@ export default function CoachingPage({ lang }: { lang: Lang }) {
           </svg>
           {tx.follow}
         </a>
+
+        {/* QUIÉN HACE QUÉ: los planes son de Benjamín; Diego solo asesora */}
+        <section style={{ ...card, marginTop: 28, borderColor: "rgba(239,68,68,.35)", background: "rgba(239,68,68,.06)" }}>
+          <h2 style={{ fontSize: 24, margin: 0 }}>{tx.whoTitle}</h2>
+          <div style={{ marginTop: 14, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 18 }}>
+            {tx.who.map((w) => (
+              <div key={w.name}>
+                <div style={{ fontWeight: 700 }}>{w.name}</div>
+                <p style={{ margin: "6px 0 0", opacity: 0.85, lineHeight: 1.7 }}>{w.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* PLANES POR DISCIPLINA */}
         <div
@@ -204,14 +223,6 @@ export default function CoachingPage({ lang }: { lang: Lang }) {
             </div>
           ))}
         </div>
-
-        {/* QUIÉN ARMA LOS PLANES */}
-        <section style={{ ...card, marginTop: 44, borderColor: "rgba(239,68,68,.35)", background: "rgba(239,68,68,.06)" }}>
-          <h2 style={{ fontSize: 24, margin: 0 }}>{tx.whoTitle}</h2>
-          <p style={{ margin: "12px 0 0", opacity: 0.85, lineHeight: 1.7, maxWidth: 820 }}>
-            {tx.whoText}
-          </p>
-        </section>
 
         <p style={{ marginTop: 32, opacity: 0.8 }}>
           {tx.prices}{" "}

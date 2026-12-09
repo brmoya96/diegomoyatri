@@ -6,7 +6,7 @@ export const metadata: Metadata = pageMetadata(
   "coaching",
   "en",
   "Coaching",
-  "Online running, cycling and triathlon training plans by Trimoyas Cycling Team (TCT): personalized plans, a call with Diego Moya, workouts on Intervals.icu and ongoing follow-up.",
+  "Online running, cycling and triathlon training plans by Trimoyas Cycling Team (TCT): plans designed by Benjamín Moya, advice from Diego Moya, workouts on Intervals.icu and ongoing follow-up.",
 );
 
 export default function Page() {
