@@ -211,7 +211,7 @@ export default function PartnersPage({ lang }: { lang: Lang }) {
                   {p.photo ? (
                     <Image
                       src={p.photo}
-                      alt={`${p.name} x Diego`}
+                      alt={lang === "en" ? `Diego Moya with ${p.name}` : `Diego Moya con ${p.name}`}
                       fill
                       style={{
                         objectFit: "cover",

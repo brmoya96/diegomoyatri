@@ -5,8 +5,8 @@ import { records, recordsEn, resultsByYear } from "@/app/data/results";
 import { monthYearEn, rankingLabel, type Lang } from "@/app/lib/i18n";
 
 const t = {
-  es: { title: "Resultados", intro: "Trayectoria competitiva e hitos principales.", source: "Fuente", records: "Records", mine: "Mis resultados", rankingAria: "Ranking actual" },
-  en: { title: "Results", intro: "My racing career and main milestones.", source: "Source", records: "Highlights", mine: "My results", rankingAria: "Current ranking" },
+  es: { title: "Resultados", intro: "Mi trayectoria como triatleta profesional chileno: World Triathlon, IRONMAN 70.3, Panamericanos y Juegos Olímpicos.", source: "Fuente", records: "Records", mine: "Mis resultados", rankingAria: "Ranking actual" },
+  en: { title: "Results", intro: "My career as a Chilean professional triathlete: World Triathlon, IRONMAN 70.3, the Pan American Games and the Olympic Games.", source: "Source", records: "Highlights", mine: "My results", rankingAria: "Current ranking" },
 };
 
 export default function ResultsPage({ lang }: { lang: Lang }) {

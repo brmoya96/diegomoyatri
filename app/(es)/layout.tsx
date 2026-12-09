@@ -3,13 +3,13 @@ import RootShell from "@/app/components/RootShell";
 import { SITE_URL, OG_IMAGE, languageAlternates } from "@/app/lib/seo";
 
 const DESCRIPTION =
-  "Sitio oficial de Diego Moya Chamorro, triatleta profesional chileno. Olímpico en Tokio 2020 y París 2024, campeón panamericano y ganador del Ironman 70.3 Pucón 2026. Resultados, partners, media y contacto.";
+  "Sitio oficial de Diego Moya, triatleta olímpico chileno (Tokio 2020 y París 2024), campeón panamericano 2025 y ganador del IRONMAN 70.3 Pucón 2026.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Diego Moya | Triatleta profesional chileno",
-    template: "%s | Diego Moya Triathlon",
+    default: "Diego Moya | Triatleta olímpico chileno",
+    template: "%s | Diego Moya",
   },
   description: DESCRIPTION,
   alternates: { canonical: "/", languages: languageAlternates("home") },
@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     alternateLocale: "en_US",
     url: SITE_URL,
     siteName: "Diego Moya Triathlon",
-    title: "Diego Moya | Triatleta profesional chileno",
+    title: "Diego Moya | Triatleta olímpico chileno",
     description: DESCRIPTION,
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Diego Moya | Triatleta profesional chileno",
+    title: "Diego Moya | Triatleta olímpico chileno",
     description: DESCRIPTION,
     images: [OG_IMAGE.url],
   },

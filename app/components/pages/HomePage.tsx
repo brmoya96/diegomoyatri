@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { SHOW_COACHING } from "@/app/lib/features";
 import Header from "@/app/components/Header";
+import JsonLd from "@/app/components/JsonLd";
+import { profilePageJsonLd } from "@/app/lib/seo";
 import HeroSlideshow from "@/app/components/home/HeroSlideshow";
 import { ranking } from "@/app/data/ranking";
 import { records, recordsEn, resultsByYear } from "@/app/data/results";
@@ -10,7 +12,7 @@ import { href, monthYearEn, ordinal, rankingLabel, type Lang } from "@/app/lib/i
 // Textos de la portada en cada idioma (siempre en primera persona).
 const t = {
   es: {
-    kicker: "Triatleta profesional · Chile",
+    kicker: "Triatleta olímpico chileno",
     tagline: "Olímpico en Tokio 2020 y París 2024, Campeón Panamericano 2025 y ganador del Ironman 70.3 Pucón 2026.",
     rankingAria: "Ranking actual",
     ranking: "Ranking",
@@ -28,7 +30,7 @@ const t = {
     sponsors: "Auspiciadores",
   },
   en: {
-    kicker: "Professional triathlete · Chile",
+    kicker: "Chilean Olympic triathlete",
     tagline: "Olympian at Tokyo 2020 and Paris 2024, 2025 Pan American Champion and winner of IRONMAN 70.3 Pucón 2026.",
     rankingAria: "Current ranking",
     ranking: "Ranking",
@@ -86,11 +88,14 @@ function Hero({ lang, tx }: { lang: Lang; tx: T }) {
       />
 
       <div className="relative w-full max-w-[1200px] mx-auto px-5 md:px-6 pb-8 md:pb-14 pt-48 md:pt-40">
-        <p className="m-0 text-[11px] md:text-xs uppercase tracking-[0.28em] text-white/75">
-          {tx.kicker}
-        </p>
-        <h1 className="m-0 mt-3 text-[44px] leading-[0.95] md:text-[88px] font-extrabold tracking-tight text-white">
-          Diego Moya
+        {/* El título incluye "triatleta olímpico chileno" para que Google asocie el nombre con el deporte */}
+        <h1 className="m-0 text-white">
+          <span className="block text-[11px] md:text-xs font-normal uppercase tracking-[0.28em] text-white/75">
+            {tx.kicker}
+          </span>
+          <span className="block mt-3 text-[44px] leading-[0.95] md:text-[88px] font-extrabold tracking-tight">
+            Diego Moya
+          </span>
         </h1>
         <p className="m-0 mt-4 max-w-[640px] text-[15px] md:text-lg leading-relaxed text-white/85">
           {tx.tagline}
@@ -230,6 +235,10 @@ function SponsorsGrid({ lang, tx }: { lang: Lang; tx: T }) {
               <img
                 src={`/sponsors/${s.file}`}
                 alt={s.name}
+                width={170}
+                height={46}
+                loading="lazy"
+                decoding="async"
                 className="h-10 md:h-[46px] w-auto max-w-[150px] md:max-w-[170px] object-contain grayscale opacity-[.85] hover:grayscale-0 hover:opacity-100 transition"
               />
             </div>
@@ -250,6 +259,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
   const tx = t[lang];
   return (
     <div className="min-h-screen">
+      <JsonLd data={profilePageJsonLd("home", lang)} />
       <Header />
       <main>
         <Hero lang={lang} tx={tx} />

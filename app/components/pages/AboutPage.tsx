@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import Header from "@/app/components/Header";
+import JsonLd from "@/app/components/JsonLd";
+import { profilePageJsonLd } from "@/app/lib/seo";
 import PageIntro from "@/app/components/PageIntro";
 import { href, type Lang } from "@/app/lib/i18n";
 
@@ -10,7 +12,7 @@ const t = {
     kicker: "Presentación",
     title: "Mi historia",
     intro: "Triatleta olímpico chileno en Tokio 2020 y París 2024, campeón panamericano y ganador del Ironman 70.3 Pucón.",
-    photoAlt: "Diego Moya en competencia",
+    photoAlt: "Diego Moya, triatleta olímpico chileno, en competencia",
     stats: [
       { value: "18", label: "años en el triatlón" },
       { value: "9", label: "años como profesional" },
@@ -43,7 +45,7 @@ const t = {
     kicker: "About me",
     title: "My story",
     intro: "Chilean Olympic triathlete at Tokyo 2020 and Paris 2024, Pan American champion and IRONMAN 70.3 Pucón winner.",
-    photoAlt: "Diego Moya racing",
+    photoAlt: "Diego Moya, Chilean Olympic triathlete, racing",
     stats: [
       { value: "18", label: "years in triathlon" },
       { value: "9", label: "years as a professional" },
@@ -78,6 +80,7 @@ export default function AboutPage({ lang }: { lang: Lang }) {
   const tx = t[lang];
   return (
     <div className="min-h-screen">
+      <JsonLd data={profilePageJsonLd("about", lang)} />
       <Header />
       <main className="max-w-[1200px] mx-auto px-5 md:px-6 pb-16 text-white">
         <PageIntro kicker={tx.kicker} title={tx.title}>
@@ -95,7 +98,7 @@ export default function AboutPage({ lang }: { lang: Lang }) {
               className="object-cover"
             />
             <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 to-transparent">
-              <p className="m-0 text-sm text-white/85">Diego Moya Chamorro · Chile</p>
+              <p className="m-0 text-sm text-white/85">Diego Moya · Chile</p>
             </div>
           </div>
 

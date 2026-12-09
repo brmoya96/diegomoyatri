@@ -22,11 +22,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const key of Object.keys(routes) as RouteKey[]) {
     if (key === "coaching" && !SHOW_COACHING) continue;
     const r = routes[key];
-    const languages = r.es === r.en ? undefined : { "es-CL": `${SITE_URL}${r.es}`, en: `${SITE_URL}${r.en}` };
+    const url = (p: string) => `${SITE_URL}${p === "/" ? "" : p}`;
+    const languages = r.es === r.en ? undefined : { "es-CL": url(r.es), en: url(r.en), "x-default": url(r.es) };
     const paths = r.es === r.en ? [r.es] : [r.es, r.en];
     for (const p of paths) {
       entries.push({
-        url: `${SITE_URL}${p === "/" ? "" : p}`,
+        url: url(p),
         lastModified: new Date(),
         changeFrequency: "monthly",
         priority: p.startsWith("/en") ? priority[key] * 0.9 : priority[key],

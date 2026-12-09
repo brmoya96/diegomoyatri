@@ -108,8 +108,8 @@ export default function Header() {
             <Image
               src="/logo-diego-4.png"
               alt="Diego Moya"
-              width={768}
-              height={512}
+              width={225}
+              height={150}
               priority
               className="dm-logo"
               style={{

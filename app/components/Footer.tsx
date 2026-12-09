@@ -141,7 +141,7 @@ export default function Footer({ lang = "es" }: { lang?: Lang }) {
           {/* Marca + redes */}
           <div>
             <Link href={href("home", lang)} aria-label={tx.home} className="inline-block">
-              <Image src="/logo-diego-4.png" alt="Diego Moya" width={768} height={512} className="h-28 w-auto block -ml-7 -my-4" />
+              <Image src="/logo-diego-4.png" alt="Diego Moya" width={168} height={112} className="h-28 w-auto block -ml-7 -my-4" />
             </Link>
             <p className="m-0 mt-4 max-w-[320px] text-[15px] leading-relaxed text-white/70">
               {tx.bio}
@@ -217,7 +217,7 @@ export default function Footer({ lang = "es" }: { lang?: Lang }) {
         </div>
 
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-xs text-white/45">
-          <p className="m-0">© {new Date().getFullYear()} Diego Moya Chamorro · {tx.rights}</p>
+          <p className="m-0">© {new Date().getFullYear()} Diego Moya · {tx.rights}</p>
           <Link href={href("legal", lang)} className="text-white/55 hover:text-white no-underline transition-colors">
             {tx.legal}
           </Link>

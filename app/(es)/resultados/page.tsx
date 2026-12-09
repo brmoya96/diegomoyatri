@@ -5,8 +5,8 @@ import ResultsPage from "@/app/components/pages/ResultsPage";
 export const metadata: Metadata = pageMetadata(
   "results",
   "es",
-  "Resultados",
-  "Resultados y logros de Diego Moya: Ironman 70.3 Pucón y Valdivia, World Triathlon Championship Series, Juegos Panamericanos y Juegos Olímpicos.",
+  "Resultados y ranking en triatlón",
+  "Resultados y ranking de Diego Moya, triatleta chileno: IRONMAN 70.3 Pucón y Valdivia, World Triathlon Championship Series, Panamericanos y Juegos Olímpicos.",
 );
 
 export default function Page() {
