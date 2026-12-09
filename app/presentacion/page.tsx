@@ -8,13 +8,13 @@ import PageIntro from "../components/PageIntro";
 export const metadata: Metadata = pageMetadata(
   "/presentacion",
   "Presentación",
-  "Conoce la historia de Diego Moya: 17 años en el triatlón, olímpico en París 2024 y con la mira puesta en Los Ángeles 2028 y la distancia larga.",
+  "Conoce la historia de Diego Moya: 18 años en el triatlón, olímpico en Tokio 2020 y París 2024 y con la mira puesta en Los Ángeles 2028 y la distancia larga.",
 );
 
 const stats = [
-  { value: "17", label: "años en el triatlón" },
+  { value: "18", label: "años en el triatlón" },
   { value: "8", label: "años como profesional" },
-  { value: "París 2024", label: "Juegos Olímpicos" },
+  { value: "2 JJOO", label: "Tokio 2020 y París 2024" },
   { value: "LA 2028", label: "próximo gran objetivo" },
 ];
 
@@ -39,7 +39,7 @@ export default function PresentacionPage() {
       <Header />
       <main className="max-w-[1200px] mx-auto px-5 md:px-6 pb-16 text-white">
         <PageIntro kicker="Presentación" title="Mi historia">
-          Triatleta olímpico chileno, campeón panamericano y ganador del Ironman 70.3 Pucón.
+          Triatleta olímpico chileno en Tokio 2020 y París 2024, campeón panamericano y ganador del Ironman 70.3 Pucón.
         </PageIntro>
 
         {/* Foto + historia */}
@@ -70,17 +70,17 @@ export default function PresentacionPage() {
             <div className="mt-8 space-y-5 text-[15px] md:text-base leading-[1.8] text-white/80">
               <p className="m-0">
                 Como deportista, el deporte ha sido el gran motor de mi vida y he tenido la suerte de crecer en una
-                familia de deportistas que han apoyado mi carrera. A mis 27 años, llevo 17 años en el mundo del
+                familia de deportistas que han apoyado mi carrera. A mis 28 años, llevo 18 años en el mundo del
                 Triatlón, 8 de ellos en el circuito deportivo profesional, y he tenido la oportunidad de alcanzar
                 muchas metas junto a mi familia y equipo. Además de lo que ya hemos logrado, estamos trabajando
-                arduamente en nuevos objetivos para el futuro.
+                duro en nuevos objetivos para el futuro.
               </p>
               <blockquote className="m-0 border-l-2 border-red-500 pl-5 text-lg md:text-xl font-semibold leading-snug text-white">
-                Tras París 2024, sé que aún tengo mucho más por dar.
+                Tras París 2024, esto recién está empezando.
               </blockquote>
               <p className="m-0">
-                Sin embargo, aunque ya he superado grandes desafíos, siempre hay nuevas metas por alcanzar. Tras una
-                participación exitosa en los Juegos Olímpicos de París 2024, sé que aún tengo mucho más por dar. Ahora,
+                Sin embargo, aunque ya he superado grandes desafíos, siempre hay nuevas metas por alcanzar. Tras
+                participar en los Juegos Olímpicos de Tokio 2020 y París 2024, sé que esto recién está empezando. Ahora,
                 mi preparación está enfocada en los Juegos Olímpicos de Los Ángeles 2028, con la misma dedicación y
                 pasión que me han llevado hasta aquí.
               </p>
@@ -104,7 +104,7 @@ export default function PresentacionPage() {
                 href="/contacto"
                 className="inline-flex items-center justify-center rounded-full border border-white/30 hover:border-white/60 bg-white/5 px-6 py-3 text-sm font-semibold text-white no-underline transition-colors"
               >
-                Contactar a Diego
+                Contáctame
               </Link>
             </div>
           </div>

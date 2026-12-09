@@ -1,9 +1,9 @@
-// Redes de Diego. Se usan en Media y Contacto.
+// Redes de Diego (los textos van en primera persona). Se usan en Media y Contacto.
 export const social = [
   { key: "instagram", label: "Instagram", handle: "@dieg0_moya", href: "https://instagram.com/dieg0_moya", text: "Fotos y el día a día de entrenamiento y carreras." },
   { key: "youtube", label: "YouTube", handle: "DiegoMoyaTRI", href: "https://www.youtube.com/@DiegoMoyaTRI", text: "Videos de carreras, entrenamientos y viajes." },
   { key: "tiktok", label: "TikTok", handle: "@dieg0_moya", href: "https://www.tiktok.com/@dieg0_moya", text: "Clips cortos detrás de escena." },
-  { key: "strava", label: "Strava", handle: "Diego Alonso Moya Chamorro", href: "https://www.strava.com/athletes/61792800", text: "Sus entrenamientos de nado, bici y trote." },
+  { key: "strava", label: "Strava", handle: "Diego Alonso Moya Chamorro", href: "https://www.strava.com/athletes/61792800", text: "Mis entrenamientos de nado, bici y trote." },
   { key: "facebook", label: "Facebook", handle: "diego.moyachamorro", href: "https://www.facebook.com/diego.moyachamorro", text: "Noticias y resultados." },
 ] as const;
 

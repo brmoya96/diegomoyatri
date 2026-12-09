@@ -63,7 +63,7 @@ function Newsletter() {
     <div>
       <h3 className="m-0 text-sm font-semibold uppercase tracking-[0.2em] text-white/50">Novedades</h3>
       <p className="m-0 mt-4 text-[15px] leading-relaxed text-white/75">
-        Recibe por correo las próximas carreras, resultados y noticias de Diego.
+        Recibe por correo mis próximas carreras, resultados y noticias.
       </p>
       <form onSubmit={onSubmit} className="mt-4 flex gap-2">
         <input type="hidden" name="_subject" value="Nueva suscripción al newsletter" />
@@ -106,7 +106,7 @@ export default function Footer() {
               <Image src="/logo-diego-4.png" alt="Diego Moya" width={768} height={512} className="h-28 w-auto block -ml-7 -my-4" />
             </Link>
             <p className="m-0 mt-4 max-w-[320px] text-[15px] leading-relaxed text-white/70">
-              Triatleta profesional chileno. Olímpico en París 2024, camino a Los Ángeles 2028.
+              Triatleta profesional chileno. Olímpico en Tokio 2020 y París 2024, camino a Los Ángeles 2028.
             </p>
             <ul className="list-none m-0 p-0 mt-5 flex flex-wrap gap-2" aria-label="Redes sociales">
               {social.map((s) => {
@@ -167,7 +167,7 @@ export default function Footer() {
                 href="/contacto"
                 className="inline-block mt-2 text-[15px] text-red-300 hover:text-red-200 no-underline transition-colors"
               >
-                Escríbele a Diego →
+                Escríbeme →
               </Link>
             </div>
           </div>

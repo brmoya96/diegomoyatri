@@ -54,7 +54,7 @@ function Hero() {
           Diego Moya
         </h1>
         <p className="m-0 mt-4 max-w-[640px] text-[15px] md:text-lg leading-relaxed text-white/85">
-          Olímpico en París 2024, Campeón Panamericano 2025 y ganador del Ironman 70.3 Pucón 2026.
+          Olímpico en Tokio 2020 y París 2024, Campeón Panamericano 2025 y ganador del Ironman 70.3 Pucón 2026.
         </p>
 
         {/* Ranking World Triathlon */}
@@ -88,7 +88,7 @@ function Hero() {
             href="/coaching"
             className="inline-flex items-center justify-center rounded-full border border-white/30 hover:border-white/60 bg-white/5 px-6 py-3 text-sm font-semibold text-white no-underline transition-colors"
           >
-            Entrena con Diego
+            Entrena conmigo
           </Link>
         </div>
       </div>
@@ -123,7 +123,7 @@ function NextRaceCard() {
         </>
       )}
       <Link href="/contacto" className="mt-auto pt-6 text-sm text-white/70 no-underline hover:text-white">
-        ¿Quieres apoyar a Diego? Contacto →
+        ¿Quieres apoyarme? Escríbeme →
       </Link>
     </div>
   );

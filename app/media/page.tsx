@@ -31,7 +31,7 @@ export default function MediaPage() {
     <div className="min-h-screen">
       <Header />
       <main className="max-w-[1200px] mx-auto px-5 md:px-6 pb-16 text-white">
-        <PageIntro kicker="Media" title="Sigue a Diego">
+        <PageIntro kicker="Media" title="Sígueme">
           Carreras, entrenamientos y el día a día de un triatleta profesional.
         </PageIntro>
 
