@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SHOW_COACHING } from "@/app/lib/features";
 import Header from "@/app/components/Header";
 import HeroSlideshow from "@/app/components/home/HeroSlideshow";
 import { ranking } from "@/app/data/ranking";
@@ -15,6 +16,7 @@ const t = {
     ranking: "Ranking",
     seeResults: "Ver resultados",
     trainWithMe: "Coaching",
+    aboutMe: "Conóceme",
     nextRace: "Próxima carrera",
     seeRace: "Ver la carrera →",
     seasonTitle: "Temporada 2027",
@@ -32,6 +34,7 @@ const t = {
     ranking: "Ranking",
     seeResults: "See my results",
     trainWithMe: "Coaching",
+    aboutMe: "About me",
     nextRace: "Next race",
     seeRace: "Race info →",
     seasonTitle: "2027 season",
@@ -121,10 +124,10 @@ function Hero({ lang, tx }: { lang: Lang; tx: T }) {
             {tx.seeResults}
           </Link>
           <Link
-            href={href("coaching", lang)}
+            href={href(SHOW_COACHING ? "coaching" : "about", lang)}
             className="inline-flex items-center justify-center rounded-full border border-white/30 hover:border-white/60 bg-white/5 px-6 py-3 text-sm font-semibold text-white no-underline transition-colors"
           >
-            {tx.trainWithMe}
+            {SHOW_COACHING ? tx.trainWithMe : tx.aboutMe}
           </Link>
         </div>
       </div>

@@ -6,7 +6,7 @@ export const metadata: Metadata = pageMetadata(
   "faq",
   "en",
   "FAQ",
-  "Answers to common questions about contacting Diego Moya, coaching and how your data is handled.",
+  "Answers to common questions about contacting Diego Moya and how your data is handled.",
 );
 
 export default function Page() {

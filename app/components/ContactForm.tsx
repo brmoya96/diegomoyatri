@@ -13,6 +13,8 @@ const labelClass = "grid gap-1.5 text-sm text-white/70";
 const t = {
   es: {
     prefill: (plan: string) => `Hola, me interesa el coaching ${plan} de TCT. `,
+    event: (name: string) => `Hola, quiero inscribirme en: ${name}. `,
+    talk: "Hola, me interesa una charla o actividad para (colegio, club o empresa): ",
     name: "Nombre",
     email: "Email",
     phone: "Teléfono (opcional)",
@@ -25,6 +27,8 @@ const t = {
   },
   en: {
     prefill: (plan: string) => `Hi, I'm interested in TCT ${plan} coaching. `,
+    event: (name: string) => `Hi, I'd like to sign up for: ${name}. `,
+    talk: "Hi, I'm interested in a talk or activity for (school, club or company): ",
     name: "Name",
     email: "Email",
     phone: "Phone (optional)",
@@ -44,10 +48,15 @@ export default function ContactForm({ lang = "es" }: { lang?: Lang }) {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
 
-  // Si llega desde Coaching (/contacto?plan=...), deja el mensaje pre-escrito.
+  // Deja el mensaje pre-escrito si llega desde Coaching (?plan=...),
+  // desde un evento de Comunidad (?evento=...) o pidiendo una charla (?tema=charla).
   useEffect(() => {
-    const plan = new URLSearchParams(window.location.search).get("plan");
+    const q = new URLSearchParams(window.location.search);
+    const plan = q.get("plan");
+    const event = q.get("evento");
     if (plan) setMessage(tx.prefill(plan));
+    else if (event) setMessage(tx.event(event));
+    else if (q.get("tema") === "charla") setMessage(tx.talk);
   }, [tx]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {

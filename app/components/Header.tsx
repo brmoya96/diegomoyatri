@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { href, langFromPath, pathIn } from "@/app/lib/i18n";
+import { SHOW_COACHING } from "@/app/lib/features";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -17,7 +18,8 @@ export default function Header() {
     { href: href("about", lang), label: en ? "About" : "Presentación" },
     { href: href("partners", lang), label: "Partners" },
     { href: href("results", lang), label: en ? "Results" : "Resultados" },
-    { href: href("coaching", lang), label: "Coaching" },
+    ...(SHOW_COACHING ? [{ href: href("coaching", lang), label: "Coaching" }] : []),
+    { href: href("community", lang), label: en ? "Community" : "Comunidad" },
     { href: href("media", lang), label: "Media" },
     { href: href("contact", lang), label: en ? "Contact" : "Contacto" },
   ];

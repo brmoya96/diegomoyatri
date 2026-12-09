@@ -8,6 +8,7 @@ export const routes = {
   results: { es: "/resultados", en: "/en/results" },
   partners: { es: "/partners", en: "/en/partners" },
   coaching: { es: "/coaching", en: "/en/coaching" },
+  community: { es: "/comunidad", en: "/en/community" },
   media: { es: "/media", en: "/en/media" },
   contact: { es: "/contacto", en: "/en/contact" },
   faq: { es: "/faq", en: "/en/faq" },

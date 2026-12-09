@@ -2,6 +2,7 @@ import Header from "@/app/components/Header";
 
 import Link from "next/link";
 import { href, type Lang } from "@/app/lib/i18n";
+import { SHOW_COACHING } from "@/app/lib/features";
 
 
 
@@ -13,9 +14,10 @@ const t = {
     faqs: [
     {
       q: "¿Cómo puedo contactarte?",
-      a: "Puedes escribir a través del formulario de contacto del sitio. Respondo en el menor plazo posible, especialmente para solicitudes relacionadas con entrenamientos, eventos o colaboraciones.",
+      a: "Puedes escribir a través del formulario de contacto del sitio. Respondo en el menor plazo posible, especialmente para solicitudes relacionadas con eventos, charlas o colaboraciones.",
     },
     {
+      coaching: true,
       q: "¿Ofreces coaching?",
       a: "El coaching de running, ciclismo y triatlón es de Trimoyas Cycling Team (TCT) y está a cargo de mi hermano Benjamín Moya. Yo reviso el coaching y aporto asesorías y consejos desde mi experiencia como deportista. Los detalles y precios están en la sección Coaching.",
     },
@@ -36,9 +38,10 @@ const t = {
     faqs: [
       {
         q: "How can I contact you?",
-        a: "Use the contact form on this site. I reply as soon as I can, especially to requests about training, events or partnerships. English and Spanish are both welcome.",
+        a: "Use the contact form on this site. I reply as soon as I can, especially to requests about events, talks or partnerships. English and Spanish are both welcome.",
       },
       {
+        coaching: true,
         q: "Do you offer coaching?",
         a: "Online running, cycling and triathlon coaching is offered by Trimoyas Cycling Team (TCT) and led by my brother Benjamín Moya. I review the coaching and contribute advice from my experience as an athlete. Details and prices are on the Coaching page.",
       },
@@ -73,7 +76,7 @@ export default function FaqPage({ lang }: { lang: Lang }) {
 
       <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-7 shadow-sm">
         <div className="divide-y divide-white/10">
-          {tx.faqs.map((item) => (
+          {tx.faqs.filter((item) => SHOW_COACHING || !("coaching" in item)).map((item) => (
             <details key={item.q} className="group py-5">
               <summary className="cursor-pointer list-none text-lg font-semibold text-white/90 hover:text-white">
                 <span className="inline-flex items-center gap-2">

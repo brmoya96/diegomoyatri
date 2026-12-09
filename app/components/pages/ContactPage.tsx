@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SHOW_COACHING } from "@/app/lib/features";
 import Header from "@/app/components/Header";
 import PageIntro from "@/app/components/PageIntro";
 import ContactForm from "@/app/components/ContactForm";
@@ -54,6 +55,7 @@ export default function ContactPage({ lang }: { lang: Lang }) {
                   <p className="m-0 mt-1 text-sm text-white/65">{r.text}</p>
                 </li>
               ))}
+              {SHOW_COACHING && (
               <li>
                 <Link
                   href={href("coaching", lang)}
@@ -63,6 +65,7 @@ export default function ContactPage({ lang }: { lang: Lang }) {
                   <p className="m-0 mt-1 text-sm text-white/65">{tx.coachingText}</p>
                 </Link>
               </li>
+              )}
             </ul>
 
             <div className="mt-6 grid gap-2 text-sm">
