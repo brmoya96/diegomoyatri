@@ -15,8 +15,7 @@ export const metadata: Metadata = pageMetadata(
 ------------------------------------------------------------------- */
 const LEGAL = {
   titular: "Diego Alonso Moya Chamorro",
-  rut: "", // ej. "12.345.678-9" (o el RUT de la empresa si los planes se facturan por una)
-  razonSocial: "", // solo si los planes TCT se venden a través de una empresa
+  rut: "", // opcional, ej. "12.345.678-9"
   domicilio: "", // ej. "Santiago, Chile"
   email: "diegomoyatri@gmail.com",
   actualizado: "9 de diciembre de 2026",
@@ -168,19 +167,19 @@ const sections: Section[] = [
       {
         h: "Servicio",
         p: [
-          "Los planes de entrenamiento de running, ciclismo y triatlón se ofrecen bajo la marca Trimoyas Cycling Team (TCT). El contenido de cada plan (Base, Pro o 1 a 1) es el que se describe en la página de Coaching al momento de contratar.",
+          "Los planes de entrenamiento de running, ciclismo y triatlón se ofrecen bajo la marca Trimoyas Cycling Team (TCT) y los presta directamente Diego Alonso Moya Chamorro, como persona natural. El contenido de cada plan (Base, Pro o 1 a 1) es el que se describe en la página de Coaching al momento de contratar.",
         ],
       },
       {
         h: "Precio y cobro",
         p: [
-          "Los precios están en pesos chilenos, incluyen impuestos y se cobran mensualmente por adelantado, mediante el medio de pago que se informe al contratar. Cualquier cambio de precio se avisará con al menos 30 días de anticipación y no afectará el mes ya pagado.",
+          "Los precios están en pesos chilenos. Los planes se pagan mes a mes, por adelantado, mediante el medio de pago que se informe al contratar. Cualquier cambio de precio se avisará con al menos 30 días de anticipación y no afectará el mes ya pagado.",
         ],
       },
       {
         h: "Cancelación",
         p: [
-          "Puedes cancelar tu plan cuando quieras avisando por correo o por el mismo canal de contratación, sin multas ni permanencia mínima. La cancelación aplica para el mes siguiente; el mes en curso ya pagado se presta hasta su término.",
+          "No hay permanencia mínima ni multas. Para terminar tu plan basta con avisar por correo o por el mismo canal de contratación y no pagar el mes siguiente. El mes en curso ya pagado no se reembolsa y el servicio se presta hasta su término, salvo lo indicado en el derecho de retracto.",
         ],
       },
       {
@@ -221,7 +220,7 @@ const card = {
 
 export default function LegalPage() {
   const responsable = [
-    ["Responsable", LEGAL.razonSocial ? `${LEGAL.razonSocial} (${LEGAL.titular})` : LEGAL.titular],
+    ["Responsable", LEGAL.titular],
     ["RUT", LEGAL.rut],
     ["Domicilio", LEGAL.domicilio],
     ["Correo", LEGAL.email],
