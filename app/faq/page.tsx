@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "../lib/seo";
 import Header from "../components/Header";
 
 import Link from "next/link";
+
+export const metadata: Metadata = pageMetadata(
+  "/faq",
+  "Preguntas frecuentes",
+  "Respuestas a las preguntas más comunes sobre el sitio, el contacto y el uso de datos.",
+);
+
 
 const faqs = [
   {
@@ -23,6 +32,8 @@ const faqs = [
 
 export default function FaqPage() {
   return (
+    <>
+    <Header />
     <main className="mx-auto max-w-5xl px-6 py-14">
       <header className="mb-10">
         <h1 className="text-4xl font-semibold tracking-tight text-white">FAQ</h1>
@@ -67,5 +78,6 @@ export default function FaqPage() {
         </div>
       </section>
     </main>
+    </>
   );
 }

@@ -6,6 +6,13 @@
   --bg: #070a11;
 }
 
+/* Que el padding no agrande los elementos (evitaba scroll horizontal en móvil) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 /* Evita cortes de fondo */
 html,
 body {
@@ -113,7 +120,4 @@ html {
 /* Remove arrow from details/summary */
 summary::-webkit-details-marker {
   display: none;
-}
-img {
-  filter: brightness(1.5);
 }

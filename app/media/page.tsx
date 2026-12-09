@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "../lib/seo";
 import Header from "../components/Header";
+
+export const metadata: Metadata = pageMetadata(
+  "/media",
+  "Media",
+  "Redes sociales, YouTube, Strava y el podcast de Diego Moya, triatleta profesional chileno.",
+);
+
 
 export default function MediaPage() {
   return (

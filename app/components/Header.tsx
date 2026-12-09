@@ -3,11 +3,12 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+
 export default function Header() {
   const [open, setOpen] = useState(false);
 
   const items = [
-    { href: "/presentacion", label: "Presentacion" },
+    { href: "/presentacion", label: "Presentación" },
     { href: "/partners", label: "Partners" },
     { href: "/resultados", label: "Resultados" },
     { href: "/coaching", label: "Coaching" },
@@ -21,9 +22,9 @@ export default function Header() {
       <div style={{ width: "100%", padding: "14px 24px", color: "rgba(255,255,255,.75)" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", justifyContent: "space-between" }}>
           <span>CHL | Español</span>
-          <a href="/contacto" style={{ color: "inherit", textDecoration: "none", opacity: 0.9 }}>
+          <Link href="/contacto" style={{ color: "inherit", textDecoration: "none", opacity: 0.9 }}>
             Contacto
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -43,7 +44,8 @@ export default function Header() {
           <button
             className="dm-burger"
             onClick={() => setOpen((v) => !v)}
-            aria-label="Abrir menú"
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={open}
             style={{
               position: "absolute",
               right: 0,
@@ -68,15 +70,19 @@ export default function Header() {
           </button>
 
           {/* LOGO (UN SOLO LOGO, NUNCA SE DUPLICA) */}
-          <a
+          <Link
             href="/"
+            aria-label="Inicio"
             style={{ display: "inline-block", transition: "opacity .2s ease" }}
             onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.85")}
             onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
           >
-            <img
+            <Image
               src="/logo-diego-4.png"
               alt="Diego Moya"
+              width={768}
+              height={512}
+              priority
               className="dm-logo"
               style={{
                 height: 150,
@@ -88,7 +94,7 @@ export default function Header() {
                 transformOrigin: "center",
               }}
             />
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -112,7 +118,7 @@ export default function Header() {
           >
             {items.map((item) => (
               <li key={item.label}>
-                <a
+                <Link
                   href={item.href}
                   style={{
                     color: "inherit",
@@ -124,7 +130,7 @@ export default function Header() {
                   onMouseLeave={(e) => (e.currentTarget.style.opacity = "0.75")}
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -136,14 +142,14 @@ export default function Header() {
         <div className="dm-mobile-panel">
           <div className="dm-mobile-panel-inner">
             {items.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className="dm-mobile-link"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </div>
         </div>
