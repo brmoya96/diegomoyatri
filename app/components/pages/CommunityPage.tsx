@@ -3,7 +3,7 @@ import Link from "next/link";
 import Header from "@/app/components/Header";
 import PageIntro from "@/app/components/PageIntro";
 import { href, type Lang } from "@/app/lib/i18n";
-import { pastEvents, talkPhotos, upcomingEvents, type EventType, type UpcomingEvent } from "@/app/data/community";
+import { introPhoto, pastEvents, talkPhotos, upcomingEvents, type EventType, type UpcomingEvent } from "@/app/data/community";
 
 const t = {
   es: {
@@ -11,6 +11,7 @@ const t = {
     title: "Compartamos el deporte",
     intro:
       "Salidas sociales, clínicas, charlas y eventos para entrenar juntos, aprender y disfrutar del triatlón fuera de la competencia.",
+    support: "También me gusta estar del otro lado: acompañar y alentar a cada persona que va por su propia meta.",
     upcoming: "Próximos eventos",
     types: { salida: "Salida social", clinica: "Clínica", charla: "Charla" } as Record<EventType, string>,
     spots: (n: number) => `${n} cupos`,
@@ -39,6 +40,7 @@ const t = {
     title: "Let's share the sport",
     intro:
       "Social rides, clinics, talks and events to train together, learn and enjoy triathlon beyond racing.",
+    support: "I also love being on the other side: cheering on everyone who is chasing their own finish line.",
     upcoming: "Upcoming events",
     types: { salida: "Social ride", clinica: "Clinic", charla: "Talk" } as Record<EventType, string>,
     spots: (n: number) => `${n} spots`,
@@ -114,9 +116,23 @@ export default function CommunityPage({ lang }: { lang: Lang }) {
     <div className="min-h-screen">
       <Header />
       <main className="max-w-[1200px] mx-auto px-5 md:px-6 pb-16 text-white">
-        <PageIntro kicker={tx.kicker} title={tx.title}>
-          {tx.intro}
-        </PageIntro>
+        <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-8 items-end">
+          <PageIntro kicker={tx.kicker} title={tx.title}>
+            {tx.intro}
+          </PageIntro>
+          <figure className="m-0">
+            <Image
+              src={introPhoto.src}
+              alt={en ? introPhoto.altEn : introPhoto.alt}
+              width={introPhoto.w}
+              height={introPhoto.h}
+              sizes="(min-width: 768px) 420px, 100vw"
+              priority
+              className={`w-full h-72 md:h-80 object-cover rounded-3xl ${introPhoto.pos ?? ""}`}
+            />
+            <figcaption className="mt-3 text-sm leading-relaxed text-white/70 italic">{tx.support}</figcaption>
+          </figure>
+        </div>
 
         {/* 1. Próximos eventos */}
         <section className="mt-12" aria-labelledby="proximos">

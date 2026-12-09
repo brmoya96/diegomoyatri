@@ -75,11 +75,11 @@ export const pastEvents: PastEvent[] = [
     id: "salidas",
     title: "Salidas sociales",
     titleEn: "Social rides",
-    text: "Salidas en bici para compartir kilómetros y montaña.",
-    textEn: "Group rides to share the road and the mountains.",
+    text: "Salidas en bici y a trotar para compartir kilómetros.",
+    textEn: "Group rides and runs to share the miles together.",
     photos: [
       { ...img("salida-montana", "Grupo de ciclistas subiendo a la montaña", "Group of cyclists riding up the mountain", 1067, 1600), pos: "object-[50%_70%]" },
-      { ...img("carrera-saludo", "Saludando a un deportista en carrera", "Greeting an athlete during a race", 683, 1024), pos: "object-[50%_25%]" },
+      { ...img("social-run-selfie", "Selfie con el grupo del social run", "Selfie with the social run group", 900, 1200), pos: "object-[50%_45%]" },
     ],
   },
   {
@@ -104,6 +104,12 @@ export const pastEvents: PastEvent[] = [
     ],
   },
 ];
+
+// Foto de apoyo en la introducción de la página.
+export const introPhoto: Photo = {
+  ...img("carrera-saludo", "Alentando a un deportista en plena carrera", "Cheering on an athlete during a race", 683, 1024),
+  pos: "object-[50%_20%]",
+};
 
 // Fotos para el bloque "Charlas y empresas".
 export const talkPhotos: Photo[] = [
