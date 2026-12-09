@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { routes, type Lang, type RouteKey } from "./i18n";
 
 export const SITE_URL = "https://www.diegomoyatri.com";
 export const SITE_NAME = "Diego Moya Triathlon";
@@ -9,16 +10,25 @@ export const OG_IMAGE = {
   alt: "Diego Moya en bicicleta frente a un volcán en el sur de Chile",
 };
 
-/** Título, descripción, URL canónica e imagen para compartir de una página. */
-export function pageMetadata(path: string, title: string, description: string): Metadata {
+/** Enlaces hreflang entre la versión en español y en inglés de una página. */
+export function languageAlternates(key: RouteKey) {
+  const r = routes[key];
+  if (r.es === r.en) return undefined;
+  return { "es-CL": r.es, en: r.en, "x-default": r.es };
+}
+
+/** Título, descripción, URL canónica, hreflang e imagen para compartir de una página. */
+export function pageMetadata(key: RouteKey, lang: Lang, title: string, description: string): Metadata {
+  const path = routes[key][lang];
   const fullTitle = `${title} | ${SITE_NAME}`;
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, languages: languageAlternates(key) },
     openGraph: {
       type: "website",
-      locale: "es_CL",
+      locale: lang === "en" ? "en_US" : "es_CL",
+      alternateLocale: lang === "en" ? "es_CL" : "en_US",
       siteName: SITE_NAME,
       url: path,
       title: fullTitle,

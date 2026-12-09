@@ -24,6 +24,30 @@ export const records = [
   },
 ];
 
+// Los mismos logros, en inglés (versión /en del sitio).
+export const recordsEn = [
+  {
+    title: "IRONMAN 70.3 Pucón 2026",
+    lines: ["1st place, Elite", "Historic record of 3:42:07, the first Chilean winner in 33 years"],
+  },
+  {
+    title: "IRONMAN 70.3 Valdivia 2025",
+    lines: ["1st place, Elite", "Course record"],
+  },
+  {
+    title: "World Triathlon Championship Series",
+    lines: ["13th in the world"],
+  },
+  {
+    title: "Pan American Elite Champion",
+    lines: ["Calima 2025"],
+  },
+  {
+    title: "Paris 2024 Olympic Games",
+    lines: ["28th place, best-ever Chilean result"],
+  },
+];
+
 export const resultsByYear: Array<{
   year: string;
   items: Array<string>;
