@@ -21,7 +21,7 @@ const EMAIL = "diegomoyatri@gmail.com";
 
 const t = {
   es: {
-    nav: ["Inicio", "Presentación", "Resultados", "Partners", "Coaching", "Media", "FAQ", "Contacto"],
+    nav: ["Inicio", "Presentación", "Resultados", "Partners", "Coaching", "Comunidad", "Media", "FAQ", "Contacto"],
     site: "Sitio",
     contact: "Contacto",
     writeMe: "Escríbeme →",
@@ -41,7 +41,7 @@ const t = {
     home: "Inicio",
   },
   en: {
-    nav: ["Home", "About", "Results", "Partners", "Coaching", "Media", "FAQ", "Contact"],
+    nav: ["Home", "About", "Results", "Partners", "Coaching", "Community", "Media", "FAQ", "Contact"],
     site: "Site",
     contact: "Contact",
     writeMe: "Get in touch →",
@@ -62,7 +62,7 @@ const t = {
   },
 };
 
-const navKeys = ["home", "about", "results", "partners", "coaching", "media", "faq", "contact"] as const;
+const navKeys = ["home", "about", "results", "partners", "coaching", "community", "media", "faq", "contact"] as const;
 
 const icons = {
   instagram: InstagramIcon,

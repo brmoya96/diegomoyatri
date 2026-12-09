@@ -19,6 +19,7 @@ export default function Header() {
     { href: href("partners", lang), label: "Partners" },
     { href: href("results", lang), label: en ? "Results" : "Resultados" },
     ...(SHOW_COACHING ? [{ href: href("coaching", lang), label: "Coaching" }] : []),
+    { href: href("community", lang), label: en ? "Community" : "Comunidad" },
     { href: href("media", lang), label: "Media" },
     { href: href("contact", lang), label: en ? "Contact" : "Contacto" },
   ];

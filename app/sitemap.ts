@@ -10,6 +10,7 @@ const priority: Record<RouteKey, number> = {
   results: 0.9,
   partners: 0.8,
   media: 0.7,
+  community: 0.7,
   coaching: 0.6,
   contact: 0.6,
   faq: 0.3,
