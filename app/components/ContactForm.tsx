@@ -18,6 +18,10 @@ const t = {
     name: "Nombre",
     email: "Email",
     phone: "Teléfono (opcional)",
+    topic: "Asunto",
+    topicPh: "Ej.: auspicio, entrevista, charla",
+    eventTopic: (name: string) => `Inscripción: ${name}`,
+    talkTopic: "Charla",
     message: "Mensaje",
     sending: "Enviando...",
     send: "Enviar mensaje",
@@ -32,6 +36,10 @@ const t = {
     name: "Name",
     email: "Email",
     phone: "Phone (optional)",
+    topic: "Subject",
+    topicPh: "E.g. sponsorship, interview, talk",
+    eventTopic: (name: string) => `Sign-up: ${name}`,
+    talkTopic: "Talk",
     message: "Message",
     sending: "Sending...",
     send: "Send message",
@@ -47,6 +55,7 @@ export default function ContactForm({ lang = "es" }: { lang?: Lang }) {
   const tx = t[lang];
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const [topic, setTopic] = useState("");
 
   // Deja el mensaje pre-escrito si llega desde Coaching (?plan=...),
   // desde un evento de Comunidad (?evento=...) o pidiendo una charla (?tema=charla).
@@ -54,9 +63,16 @@ export default function ContactForm({ lang = "es" }: { lang?: Lang }) {
     const q = new URLSearchParams(window.location.search);
     const plan = q.get("plan");
     const event = q.get("evento");
-    if (plan) setMessage(tx.prefill(plan));
-    else if (event) setMessage(tx.event(event));
-    else if (q.get("tema") === "charla") setMessage(tx.talk);
+    if (plan) {
+      setMessage(tx.prefill(plan));
+      setTopic(`Coaching ${plan}`);
+    } else if (event) {
+      setMessage(tx.event(event));
+      setTopic(tx.eventTopic(event));
+    } else if (q.get("tema") === "charla") {
+      setMessage(tx.talk);
+      setTopic(tx.talkTopic);
+    }
   }, [tx]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -72,6 +88,7 @@ export default function ContactForm({ lang = "es" }: { lang?: Lang }) {
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
       setMessage("");
+      setTopic("");
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -83,7 +100,8 @@ export default function ContactForm({ lang = "es" }: { lang?: Lang }) {
       onSubmit={onSubmit}
       className="w-full grid gap-4 rounded-3xl border border-white/10 bg-white/[0.03] p-5 md:p-7"
     >
-      <input type="hidden" name="_subject" value={tx.subject} />
+      {/* El asunto escrito también va en el asunto del correo que llega. */}
+      <input type="hidden" name="_subject" value={topic.trim() ? `${topic.trim()} | ${tx.subject}` : tx.subject} />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <label className={labelClass}>
           {tx.name}
@@ -94,10 +112,25 @@ export default function ContactForm({ lang = "es" }: { lang?: Lang }) {
           <input type="email" name="email" autoComplete="email" required className={inputClass} />
         </label>
       </div>
-      <label className={labelClass}>
-        {tx.phone}
-        <input type="tel" name="phone" autoComplete="tel" className={inputClass} />
-      </label>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label className={labelClass}>
+          {tx.topic}
+          <input
+            type="text"
+            name="asunto"
+            required
+            maxLength={120}
+            placeholder={tx.topicPh}
+            value={topic}
+            onChange={(e) => setTopic(e.target.value)}
+            className={inputClass}
+          />
+        </label>
+        <label className={labelClass}>
+          {tx.phone}
+          <input type="tel" name="phone" autoComplete="tel" className={inputClass} />
+        </label>
+      </div>
       <label className={labelClass}>
         {tx.message}
         <textarea
