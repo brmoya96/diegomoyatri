@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { social, podcast } from "../data/social";
 import { href, type Lang } from "../lib/i18n";
+import { SHOW_COACHING } from "../lib/features";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -183,13 +184,13 @@ export default function Footer({ lang = "es" }: { lang?: Lang }) {
             <nav aria-label={tx.footerNav}>
               <h3 className="m-0 text-sm font-semibold uppercase tracking-[0.2em] text-white/50">{tx.site}</h3>
               <ul className="list-none m-0 p-0 mt-4 grid grid-cols-2 sm:grid-cols-1 lg:grid-cols-2 gap-2.5 gap-x-6">
-                {navKeys.map((k, i) => (
+                {navKeys.map((k, i) => (k === "coaching" && !SHOW_COACHING ? null : (
                   <li key={k}>
                     <Link href={href(k, lang)} className="text-[15px] text-white/75 hover:text-white no-underline transition-colors">
                       {tx.nav[i]}
                     </Link>
                   </li>
-                ))}
+                )))}
               </ul>
             </nav>
             <div>

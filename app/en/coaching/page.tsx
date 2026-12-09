@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/app/lib/seo";
+import { notFound } from "next/navigation";
 import CoachingPage from "@/app/components/pages/CoachingPage";
+import { SHOW_COACHING } from "@/app/lib/features";
 
-export const metadata: Metadata = pageMetadata(
+export const metadata: Metadata = !SHOW_COACHING
+  ? { robots: { index: false } }
+  : pageMetadata(
   "coaching",
   "en",
   "Coaching",
@@ -10,5 +14,7 @@ export const metadata: Metadata = pageMetadata(
 );
 
 export default function Page() {
+  // Coaching oculto por ahora: ver app/lib/features.ts
+  if (!SHOW_COACHING) notFound();
   return <CoachingPage lang="en" />;
 }

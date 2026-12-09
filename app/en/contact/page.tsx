@@ -6,7 +6,7 @@ export const metadata: Metadata = pageMetadata(
   "contact",
   "en",
   "Contact",
-  "Contact Diego Moya for sponsorships, press, events or coaching.",
+  "Contact Diego Moya for sponsorships, press, events or talks.",
 );
 
 export default function Page() {

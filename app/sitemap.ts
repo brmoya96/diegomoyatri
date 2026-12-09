@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { SITE_URL } from "./lib/seo";
 import { routes, type RouteKey } from "./lib/i18n";
+import { SHOW_COACHING } from "./lib/features";
 
 const priority: Record<RouteKey, number> = {
   home: 1,
@@ -18,6 +19,7 @@ const priority: Record<RouteKey, number> = {
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
   for (const key of Object.keys(routes) as RouteKey[]) {
+    if (key === "coaching" && !SHOW_COACHING) continue;
     const r = routes[key];
     const languages = r.es === r.en ? undefined : { "es-CL": `${SITE_URL}${r.es}`, en: `${SITE_URL}${r.en}` };
     const paths = r.es === r.en ? [r.es] : [r.es, r.en];

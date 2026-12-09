@@ -2,12 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/app/lib/seo";
 import Header from "@/app/components/Header";
+import { SHOW_COACHING } from "@/app/lib/features";
+
+// Texto según si el coaching está visible (ver app/lib/features.ts).
+// Si no hay texto alternativo, la línea se omite.
+const co = (conCoaching: string, sinCoaching = "") => (SHOW_COACHING ? conCoaching : sinCoaching);
 
 export const metadata: Metadata = pageMetadata(
   "legal",
   "es",
   "Términos y privacidad",
-  "Términos de uso, política de privacidad y cookies, y condiciones del coaching del sitio de Diego Moya, conforme a la legislación chilena.",
+  co(
+    "Términos de uso, política de privacidad y cookies, y condiciones del coaching del sitio de Diego Moya, conforme a la legislación chilena.",
+    "Términos de uso y política de privacidad y cookies del sitio de Diego Moya, conforme a la legislación chilena.",
+  ),
 );
 
 /* ------------------------------------------------------------------
@@ -26,7 +34,7 @@ const LEGAL = {
 type Block = { h?: string; intro?: string; li?: string[]; p?: string[] };
 type Section = { id: string; title: string; blocks: Block[] };
 
-const sections: Section[] = [
+const allSections: Section[] = [
   {
     id: "terminos",
     title: "1. Términos de uso",
@@ -40,7 +48,7 @@ const sections: Section[] = [
       {
         h: "Uso permitido",
         p: [
-          "El Sitio es informativo: presenta la trayectoria deportiva de Diego Moya, sus resultados, auspiciadores, contenido y servicios de entrenamiento. Te comprometes a usarlo de forma lícita y a no intentar dañarlo, sobrecargarlo, acceder sin autorización a sus sistemas ni usar los formularios para enviar spam o contenido ilícito.",
+          `El Sitio es informativo: presenta la trayectoria deportiva de Diego Moya, sus resultados, auspiciadores y contenido${co(" y servicios de entrenamiento")}. Te comprometes a usarlo de forma lícita y a no intentar dañarlo, sobrecargarlo, acceder sin autorización a sus sistemas ni usar los formularios para enviar spam o contenido ilícito.`,
         ],
       },
       {
@@ -91,28 +99,31 @@ const sections: Section[] = [
         li: [
           "Formulario de contacto: nombre, correo electrónico, teléfono (opcional) y el mensaje que escribes.",
           "Suscripción a novedades: tu correo electrónico.",
-          "Coaching: los datos necesarios para entrenarte, como edad, nivel, objetivos, disponibilidad y la información de entrenamiento que compartas en Intervals.icu.",
+          co("Coaching: los datos necesarios para entrenarte, como edad, nivel, objetivos, disponibilidad y la información de entrenamiento que compartas en Intervals.icu."),
           "Datos de navegación: páginas visitadas, tipo de dispositivo y navegador, ubicación aproximada y otras estadísticas que recopila Google Analytics (ver Cookies).",
         ],
       },
       {
         h: "Para qué los usamos",
         li: [
-          "Responder tus mensajes y solicitudes (prensa, auspicios, eventos o coaching).",
+          co(
+            "Responder tus mensajes y solicitudes (prensa, auspicios, eventos o coaching).",
+            "Responder tus mensajes y solicitudes (prensa, auspicios, eventos o charlas).",
+          ),
           "Enviarte novedades, solo si te suscribiste. Puedes darte de baja cuando quieras.",
-          "Prestar el servicio de coaching que contrates y cobrarlo.",
+          co("Prestar el servicio de coaching que contrates y cobrarlo."),
           "Medir de forma agregada cómo se usa el Sitio para mejorarlo.",
         ],
         p: [
-          "La base de estos tratamientos es tu consentimiento, que entregas al enviar un formulario o suscribirte, y, en el caso del coaching, la ejecución del contrato. No vendemos ni arrendamos tus datos ni los usamos para decisiones automatizadas que te afecten.",
+          `La base de estos tratamientos es tu consentimiento, que entregas al enviar un formulario o suscribirte${co(", y, en el caso del coaching, la ejecución del contrato")}. No vendemos ni arrendamos tus datos ni los usamos para decisiones automatizadas que te afecten.`,
         ],
       },
-      {
+      ...(SHOW_COACHING ? [{
         h: "Datos de salud",
         p: [
           "Si contratas un plan, puedes compartir información sobre tu condición física, lesiones o métricas fisiológicas. Son datos sensibles: solo los usamos para planificar tu entrenamiento, con tu consentimiento expreso, y no los compartimos con terceros fuera de las plataformas necesarias para el servicio.",
         ],
-      },
+      }] : []),
       {
         h: "Con quién los compartimos",
         intro:
@@ -121,13 +132,13 @@ const sections: Section[] = [
           "Formspree: recibe los formularios de contacto y suscripción y nos los envía por correo.",
           "Google Analytics (Google LLC): estadísticas de uso del Sitio.",
           "Vercel: alojamiento del Sitio.",
-          "Intervals.icu: plataforma donde se cargan los entrenamientos del coaching.",
+          co("Intervals.icu: plataforma donde se cargan los entrenamientos del coaching."),
         ],
       },
       {
         h: "Cuánto tiempo los guardamos",
         p: [
-          "Los mensajes de contacto, hasta 24 meses después de la última comunicación. Los correos de suscripción, hasta que te des de baja. Los datos de coaching, mientras el coaching esté vigente y luego el tiempo que exijan las obligaciones tributarias. Después los eliminamos o anonimizamos.",
+          `Los mensajes de contacto, hasta 24 meses después de la última comunicación. Los correos de suscripción, hasta que te des de baja.${co(" Los datos de coaching, mientras el coaching esté vigente y luego el tiempo que exijan las obligaciones tributarias.")} Después los eliminamos o anonimizamos.`,
         ],
       },
       {
@@ -145,7 +156,7 @@ const sections: Section[] = [
       {
         h: "Menores de edad",
         p: [
-          "Si eres menor de 18 años, tu madre, padre o tutor debe enviar el formulario o contratar el coaching en tu nombre. Los datos de menores de 14 años solo se tratan con autorización de quien tenga su cuidado personal.",
+          `Si eres menor de 18 años, tu madre, padre o tutor debe enviar el formulario${co(" o contratar el coaching")} en tu nombre. Los datos de menores de 14 años solo se tratan con autorización de quien tenga su cuidado personal.`,
         ],
       },
     ],
@@ -213,6 +224,11 @@ const sections: Section[] = [
   },
 ];
 
+// Sin coaching se omite su sección y se renumeran las demás.
+const sections = allSections
+  .filter((s) => SHOW_COACHING || s.id !== "coaching")
+  .map((s, i) => ({ ...s, title: s.title.replace(/^\d+\./, `${i + 1}.`) }));
+
 const card = {
   border: "1px solid rgba(255,255,255,0.12)",
   background: "rgba(255,255,255,0.03)",
@@ -223,7 +239,7 @@ const card = {
 export default function LegalPage() {
   const responsable = [
     ["Responsable del sitio", LEGAL.titular],
-    ["Responsable del coaching TCT", LEGAL.responsableCoaching],
+    ["Responsable del coaching TCT", co(LEGAL.responsableCoaching)],
     ["RUT", LEGAL.rut],
     ["Domicilio", LEGAL.domicilio],
     ["Correo", LEGAL.email],
@@ -244,8 +260,11 @@ export default function LegalPage() {
         <header style={{ marginBottom: 28 }}>
           <h1 style={{ fontSize: 40, fontWeight: 600, margin: "0 0 10px" }}>Términos y privacidad</h1>
           <p style={{ opacity: 0.7, lineHeight: 1.6, maxWidth: 760, margin: 0 }}>
-            Cómo funciona este sitio, cómo tratamos tus datos personales y en qué condiciones se ofrece el
-            coaching. Última actualización: {LEGAL.actualizado}.
+            Cómo funciona este sitio
+            {SHOW_COACHING
+              ? ", cómo tratamos tus datos personales y en qué condiciones se ofrece el coaching."
+              : " y cómo tratamos tus datos personales."}{" "}
+            Última actualización: {LEGAL.actualizado}.
           </p>
         </header>
 
@@ -273,7 +292,7 @@ export default function LegalPage() {
                     {b.intro && <p style={{ opacity: 0.75, lineHeight: 1.7, margin: "0 0 8px" }}>{b.intro}</p>}
                     {b.li && (
                       <ul style={{ opacity: 0.75, lineHeight: 1.7, paddingLeft: 20, margin: "0 0 8px" }}>
-                        {b.li.map((t) => (
+                        {b.li.filter(Boolean).map((t) => (
                           <li key={t}>{t}</li>
                         ))}
                       </ul>
