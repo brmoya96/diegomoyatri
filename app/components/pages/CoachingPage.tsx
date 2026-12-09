@@ -46,14 +46,9 @@ const t = {
     ],
     allTitle: "Todos los planes incluyen",
     included: [
-      { title: "Plan diseñado por Benjamín Moya", desc: "Benjamín arma y ajusta tu plan según tus objetivos, tu nivel y tu tiempo disponible." },
+      { title: "Plan diseñado por Benjamín Moya", desc: "Benjamín arma y ajusta tu plan según tus objetivos, tu nivel y tu tiempo disponible. Todos los planes son revisados y asesorados por Diego." },
       { title: "Asesoría con Diego", desc: "Una conversación conmigo para compartirte consejos desde lo que he vivido como deportista: carreras, equipamiento, viajes y mentalidad." },
       { title: "Todo en Intervals.icu", desc: "Tus entrenamientos cargados en Intervals.icu, listos para tu reloj o rodillo." },
-    ],
-    whoTitle: "¿Quién hace qué?",
-    who: [
-      { name: "Benjamín Moya · Planes de entrenamiento", text: "Mi hermano Benjamín es quien tiene los estudios en entrenamiento. Él diseña, ajusta y hace el seguimiento de todos los planes de TCT." },
-      { name: "Diego Moya · Asesorías y consejos", text: "Yo no soy entrenador ni tengo estudios formales en entrenamiento, por eso no armo planes. Reviso los planes y aporto asesorías y consejos desde más de 18 años de experiencia como deportista." },
     ],
     prices: "Precios mensuales en pesos chilenos.",
     writeMe: "Escríbenos",
@@ -73,14 +68,9 @@ const t = {
     ],
     allTitle: "Every plan includes",
     included: [
-      { title: "A plan designed by Benjamín Moya", desc: "Benjamín builds and adjusts your plan around your goals, your level and the time you have." },
+      { title: "A plan designed by Benjamín Moya", desc: "Benjamín builds and adjusts your plan around your goals, your level and the time you have. Every plan is reviewed and advised on by Diego." },
       { title: "An advisory call with Diego", desc: "A conversation with me where I share advice from my own experience as an athlete: racing, gear, travel and mindset." },
       { title: "Everything on Intervals.icu", desc: "Your workouts loaded on Intervals.icu, ready for your watch or smart trainer." },
-    ],
-    whoTitle: "Who does what?",
-    who: [
-      { name: "Benjamín Moya · Training plans", text: "My brother Benjamín is the one with the formal training background. He designs, adjusts and follows up on every TCT plan." },
-      { name: "Diego Moya · Advice and guidance", text: "I'm not a coach and I don't have a formal degree in training, so I don't write training plans. I review the plans and bring advice and guidance from more than 18 years of experience as an athlete." },
     ],
     prices: "Monthly prices in Chilean pesos (CLP).",
     writeMe: "Message us",
@@ -131,19 +121,6 @@ export default function CoachingPage({ lang }: { lang: Lang }) {
           </svg>
           {tx.follow}
         </a>
-
-        {/* QUIÉN HACE QUÉ: los planes son de Benjamín; Diego solo asesora */}
-        <section style={{ ...card, marginTop: 28, borderColor: "rgba(239,68,68,.35)", background: "rgba(239,68,68,.06)" }}>
-          <h2 style={{ fontSize: 24, margin: 0 }}>{tx.whoTitle}</h2>
-          <div style={{ marginTop: 14, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 18 }}>
-            {tx.who.map((w) => (
-              <div key={w.name}>
-                <div style={{ fontWeight: 700 }}>{w.name}</div>
-                <p style={{ margin: "6px 0 0", opacity: 0.85, lineHeight: 1.7 }}>{w.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
 
         {/* PLANES POR DISCIPLINA */}
         <div

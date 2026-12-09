@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata(
 ------------------------------------------------------------------- */
 const LEGAL = {
   titular: "Diego Alonso Moya Chamorro",
-  responsablePlanes: "Benjamin Moya Chamorro", // quien diseña y presta los planes de TCT
+  responsablePlanes: "Benjamín Moya Chamorro", // quien diseña y presta los planes de TCT
   rut: "", // opcional, ej. "12.345.678-9"
   domicilio: "", // ej. "Santiago, Chile"
   email: "diegomoyatri@gmail.com",
