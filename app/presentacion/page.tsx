@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata(
 
 const stats = [
   { value: "18", label: "años en el triatlón" },
-  { value: "8", label: "años como profesional" },
+  { value: "9", label: "años como profesional" },
   { value: "2 JJOO", label: "Tokio 2020 y París 2024" },
   { value: "LA 2028", label: "próximo gran objetivo" },
 ];
@@ -71,7 +71,7 @@ export default function PresentacionPage() {
               <p className="m-0">
                 Como deportista, el deporte ha sido el gran motor de mi vida y he tenido la suerte de crecer en una
                 familia de deportistas que han apoyado mi carrera. A mis 28 años, llevo 18 años en el mundo del
-                Triatlón, 8 de ellos en el circuito deportivo profesional, y he tenido la oportunidad de alcanzar
+                Triatlón, 9 de ellos en el circuito deportivo profesional, y he tenido la oportunidad de alcanzar
                 muchas metas junto a mi familia y equipo. Además de lo que ya hemos logrado, estamos trabajando
                 duro en nuevos objetivos para el futuro.
               </p>
