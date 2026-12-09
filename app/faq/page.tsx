@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata(
 const faqs = [
   {
     q: "¿Cómo puedo contactarte?",
-    a: "Puedes escribir a través del formulario de contacto del sitio. Respondemos en el menor plazo posible, especialmente para solicitudes relacionadas con entrenamientos, eventos o colaboraciones.",
+    a: "Puedes escribir a través del formulario de contacto del sitio. Respondo en el menor plazo posible, especialmente para solicitudes relacionadas con entrenamientos, eventos o colaboraciones.",
   },
   {
     q: "¿Publicas planes o contenido de entrenamiento?",
@@ -22,11 +22,11 @@ const faqs = [
   },
   {
     q: "¿Cómo se gestionan mis datos?",
-    a: "Solo utilizamos tus datos para responder mensajes y, si lo autorizas, enviarte información relacionada con el sitio. Puedes revisar el detalle en la sección Legal.",
+    a: "Solo utilizo tus datos para responder mensajes y, si lo autorizas, enviarte información relacionada con el sitio. Puedes revisar el detalle en la sección Legal.",
   },
   {
     q: "¿Puedo solicitar eliminación o corrección de mis datos?",
-    a: "Sí. Puedes solicitar acceso, rectificación o eliminación de tus datos, además de retirar tu consentimiento para comunicaciones futuras. Escríbenos desde Contacto para gestionar tu solicitud.",
+    a: "Sí. Puedes solicitar acceso, rectificación o eliminación de tus datos, además de retirar tu consentimiento para comunicaciones futuras. Escríbeme desde Contacto para gestionar tu solicitud.",
   },
 ];
 
@@ -39,7 +39,7 @@ export default function FaqPage() {
         <h1 className="text-4xl font-semibold tracking-tight text-white">FAQ</h1>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-white/70">
           Aquí encontrarás respuestas a preguntas frecuentes. Si no ves lo que
-          buscas, contáctanos desde la sección{" "}
+          buscas, contáctame desde la sección{" "}
           <Link href="/contacto" className="text-white underline underline-offset-4 hover:text-white/80">
             Contacto
           </Link>

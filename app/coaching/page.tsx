@@ -43,7 +43,7 @@ const levels = [
 ];
 
 const included = [
-  { title: "Reunión con Diego Moya", desc: "Conversa directamente con Diego sobre tus objetivos y tu preparación." },
+  { title: "Reunión conmigo", desc: "Conversamos directamente sobre tus objetivos y tu preparación." },
   { title: "Todo en Intervals.icu", desc: "Tus entrenamientos cargados en Intervals.icu, listos para tu reloj o rodillo." },
 ];
 
@@ -64,7 +64,7 @@ export default function CoachingPage() {
         </p>
         <h1 style={{ fontSize: 44, margin: "10px 0 12px" }}>Planes de entrenamiento</h1>
         <p style={{ opacity: 0.8, maxWidth: 720, lineHeight: 1.6 }}>
-          Running, ciclismo y triatlón, con la experiencia de Diego Moya y el equipo TCT.
+          Running, ciclismo y triatlón, con mi experiencia y el equipo TCT.
         </p>
         <a
           href="https://www.instagram.com/tct_cycling"
@@ -169,10 +169,20 @@ export default function CoachingPage() {
           ))}
         </div>
 
+        {/* QUIÉN ARMA LOS PLANES */}
+        <section style={{ ...card, marginTop: 44, borderColor: "rgba(239,68,68,.35)", background: "rgba(239,68,68,.06)" }}>
+          <h2 style={{ fontSize: 24, margin: 0 }}>¿Quién arma tus planes?</h2>
+          <p style={{ margin: "12px 0 0", opacity: 0.85, lineHeight: 1.7, maxWidth: 820 }}>
+            Quiero ser transparente: no soy profesor ni tengo estudios formales en entrenamiento. Lo que te entrego son
+            más de 18 años de experiencia como deportista, compitiendo y entrenando al más alto nivel. Cada plan lo
+            converso y lo reviso con mi hermano, Benjamín Moya, que sí tiene los estudios.
+          </p>
+        </section>
+
         <p style={{ marginTop: 32, opacity: 0.8 }}>
           Precios mensuales en pesos chilenos.{" "}
           <Link href="/contacto?plan=TCT" style={{ color: "white" }}>
-            Escríbenos
+            Escríbeme
           </Link>{" "}
           si tienes dudas sobre qué plan te conviene.
         </p>

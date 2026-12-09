@@ -26,7 +26,7 @@ export default function ContactoPage() {
       <Header />
       <main className="max-w-[1200px] mx-auto px-5 md:px-6 pb-16 text-white">
         <PageIntro kicker="Contacto" title="Hablemos">
-          Escríbele a Diego y te responderá lo antes posible.
+          Escríbeme y te responderé lo antes posible.
         </PageIntro>
 
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-8 lg:gap-12 items-start">
@@ -43,7 +43,7 @@ export default function ContactoPage() {
                   href="/coaching"
                   className="block rounded-2xl border border-red-500/40 bg-red-600/10 hover:bg-red-600/20 px-5 py-4 text-white no-underline transition-colors"
                 >
-                  <p className="m-0 font-semibold">Coaching con Diego →</p>
+                  <p className="m-0 font-semibold">Entrena conmigo →</p>
                   <p className="m-0 mt-1 text-sm text-white/65">Revisa los planes de Trimoyas Cycling Team.</p>
                 </Link>
               </li>
