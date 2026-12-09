@@ -12,7 +12,7 @@ const labelClass = "grid gap-1.5 text-sm text-white/70";
 
 const t = {
   es: {
-    prefill: (plan: string) => `Hola, me interesa el plan ${plan} de TCT. `,
+    prefill: (plan: string) => `Hola, me interesa el coaching ${plan} de TCT. `,
     name: "Nombre",
     email: "Email",
     phone: "Teléfono (opcional)",
@@ -24,7 +24,7 @@ const t = {
     subject: "Nuevo mensaje desde diegomoyatri.com",
   },
   en: {
-    prefill: (plan: string) => `Hi, I'm interested in the TCT ${plan} plan. `,
+    prefill: (plan: string) => `Hi, I'm interested in TCT ${plan} coaching. `,
     name: "Name",
     email: "Email",
     phone: "Phone (optional)",

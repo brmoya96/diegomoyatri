@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata(
   "legal",
   "es",
   "Términos y privacidad",
-  "Términos de uso, política de privacidad y cookies, y condiciones de los planes de coaching del sitio de Diego Moya, conforme a la legislación chilena.",
+  "Términos de uso, política de privacidad y cookies, y condiciones del coaching del sitio de Diego Moya, conforme a la legislación chilena.",
 );
 
 /* ------------------------------------------------------------------
@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata(
 ------------------------------------------------------------------- */
 const LEGAL = {
   titular: "Diego Alonso Moya Chamorro",
-  responsablePlanes: "Benjamín Moya Chamorro", // quien diseña y presta los planes de TCT
+  responsableCoaching: "Benjamín Moya Chamorro", // quien está a cargo del coaching TCT
   rut: "", // opcional, ej. "12.345.678-9"
   domicilio: "", // ej. "Santiago, Chile"
   email: "diegomoyatri@gmail.com",
@@ -91,7 +91,7 @@ const sections: Section[] = [
         li: [
           "Formulario de contacto: nombre, correo electrónico, teléfono (opcional) y el mensaje que escribes.",
           "Suscripción a novedades: tu correo electrónico.",
-          "Planes de coaching: los datos necesarios para entrenarte, como edad, nivel, objetivos, disponibilidad y la información de entrenamiento que compartas en Intervals.icu.",
+          "Coaching: los datos necesarios para entrenarte, como edad, nivel, objetivos, disponibilidad y la información de entrenamiento que compartas en Intervals.icu.",
           "Datos de navegación: páginas visitadas, tipo de dispositivo y navegador, ubicación aproximada y otras estadísticas que recopila Google Analytics (ver Cookies).",
         ],
       },
@@ -121,13 +121,13 @@ const sections: Section[] = [
           "Formspree: recibe los formularios de contacto y suscripción y nos los envía por correo.",
           "Google Analytics (Google LLC): estadísticas de uso del Sitio.",
           "Vercel: alojamiento del Sitio.",
-          "Intervals.icu: plataforma donde se cargan los entrenamientos de los planes de coaching.",
+          "Intervals.icu: plataforma donde se cargan los entrenamientos del coaching.",
         ],
       },
       {
         h: "Cuánto tiempo los guardamos",
         p: [
-          "Los mensajes de contacto, hasta 24 meses después de la última comunicación. Los correos de suscripción, hasta que te des de baja. Los datos de coaching, mientras el plan esté vigente y luego el tiempo que exijan las obligaciones tributarias. Después los eliminamos o anonimizamos.",
+          "Los mensajes de contacto, hasta 24 meses después de la última comunicación. Los correos de suscripción, hasta que te des de baja. Los datos de coaching, mientras el coaching esté vigente y luego el tiempo que exijan las obligaciones tributarias. Después los eliminamos o anonimizamos.",
         ],
       },
       {
@@ -145,7 +145,7 @@ const sections: Section[] = [
       {
         h: "Menores de edad",
         p: [
-          "Si eres menor de 18 años, tu madre, padre o tutor debe enviar el formulario o contratar el plan en tu nombre. Los datos de menores de 14 años solo se tratan con autorización de quien tenga su cuidado personal.",
+          "Si eres menor de 18 años, tu madre, padre o tutor debe enviar el formulario o contratar el coaching en tu nombre. Los datos de menores de 14 años solo se tratan con autorización de quien tenga su cuidado personal.",
         ],
       },
     ],
@@ -164,24 +164,24 @@ const sections: Section[] = [
   },
   {
     id: "coaching",
-    title: "5. Condiciones de los planes de coaching (TCT)",
+    title: "5. Condiciones del coaching (TCT)",
     blocks: [
       {
         h: "Servicio",
         p: [
-          `Los planes de entrenamiento de running, ciclismo y triatlón se ofrecen bajo la marca Trimoyas Cycling Team (TCT). Los diseña y presta directamente ${LEGAL.responsablePlanes}, como persona natural, quien es responsable de su contenido. ${LEGAL.titular} revisa los planes y aporta asesorías y consejos desde su experiencia como deportista; no es entrenador ni prescribe entrenamientos. Las consultas sobre los planes se reciben en ${LEGAL.email}. El contenido de cada plan (Base, Pro o 1 a 1) es el que se describe en la página de Coaching al momento de contratar.`,
+          `El coaching de running, ciclismo y triatlón se ofrece bajo la marca Trimoyas Cycling Team (TCT). Está a cargo de ${LEGAL.responsableCoaching}, quien lo presta directamente como persona natural y es responsable de su contenido. ${LEGAL.titular} revisa el coaching y aporta asesorías y consejos desde su experiencia como deportista; no es entrenador ni prescribe entrenamientos. Las consultas se reciben en ${LEGAL.email}. El contenido de cada modalidad (Base, Pro o 1 a 1) es el que se describe en la página de Coaching al momento de contratar.`,
         ],
       },
       {
         h: "Precio y cobro",
         p: [
-          "Los precios están en pesos chilenos. Los planes se pagan mes a mes, por adelantado, mediante el medio de pago que se informe al contratar. Cualquier cambio de precio se avisará con al menos 30 días de anticipación y no afectará el mes ya pagado.",
+          "Los precios están en pesos chilenos. El coaching se paga mes a mes, por adelantado, mediante el medio de pago que se informe al contratar. Cualquier cambio de precio se avisará con al menos 30 días de anticipación y no afectará el mes ya pagado.",
         ],
       },
       {
         h: "Cancelación",
         p: [
-          "No hay permanencia mínima ni multas. Para terminar tu plan basta con avisar por correo o por el mismo canal de contratación y no pagar el mes siguiente. El mes en curso ya pagado no se reembolsa y el servicio se presta hasta su término, salvo lo indicado en el derecho de retracto.",
+          "No hay permanencia mínima ni multas. Para terminar tu coaching basta con avisar por correo o por el mismo canal de contratación y no pagar el mes siguiente. El mes en curso ya pagado no se reembolsa y el servicio se presta hasta su término, salvo lo indicado en el derecho de retracto.",
         ],
       },
       {
@@ -193,7 +193,7 @@ const sections: Section[] = [
       {
         h: "Salud y responsabilidad",
         p: [
-          "El entrenamiento de resistencia exige un buen estado de salud. Antes de comenzar te recomendamos un control médico. Debes informarnos de cualquier lesión, enfermedad o molestia. Los planes son una guía: cada atleta es responsable de entrenar con prudencia, respetar las normas del tránsito y usar el equipamiento de seguridad adecuado.",
+          "El entrenamiento de resistencia exige un buen estado de salud. Antes de comenzar te recomendamos un control médico. Debes informarnos de cualquier lesión, enfermedad o molestia. El coaching es una guía: cada atleta es responsable de entrenar con prudencia, respetar las normas del tránsito y usar el equipamiento de seguridad adecuado.",
         ],
       },
     ],
@@ -223,7 +223,7 @@ const card = {
 export default function LegalPage() {
   const responsable = [
     ["Responsable del sitio", LEGAL.titular],
-    ["Responsable de los planes TCT", LEGAL.responsablePlanes],
+    ["Responsable del coaching TCT", LEGAL.responsableCoaching],
     ["RUT", LEGAL.rut],
     ["Domicilio", LEGAL.domicilio],
     ["Correo", LEGAL.email],
@@ -244,8 +244,8 @@ export default function LegalPage() {
         <header style={{ marginBottom: 28 }}>
           <h1 style={{ fontSize: 40, fontWeight: 600, margin: "0 0 10px" }}>Términos y privacidad</h1>
           <p style={{ opacity: 0.7, lineHeight: 1.6, maxWidth: 760, margin: 0 }}>
-            Cómo funciona este sitio, cómo tratamos tus datos personales y en qué condiciones se ofrecen los
-            planes de entrenamiento. Última actualización: {LEGAL.actualizado}.
+            Cómo funciona este sitio, cómo tratamos tus datos personales y en qué condiciones se ofrece el
+            coaching. Última actualización: {LEGAL.actualizado}.
           </p>
         </header>
 

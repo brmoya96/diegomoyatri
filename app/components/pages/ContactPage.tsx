@@ -18,8 +18,8 @@ const t = {
       { title: "Prensa y entrevistas", text: "Medios, podcasts y notas." },
       { title: "Eventos y charlas", text: "Charlas en colegios, empresas y clubes." },
     ],
-    coaching: "Planes de entrenamiento TCT →",
-    coachingText: "Diseñados por Benjamín Moya, con asesoría mía.",
+    coaching: "Coaching TCT →",
+    coachingText: "A cargo de Benjamín Moya, con asesoría mía.",
   },
   en: {
     kicker: "Contact",
@@ -30,8 +30,8 @@ const t = {
       { title: "Press & interviews", text: "Media, podcasts and features." },
       { title: "Events & talks", text: "Talks at schools, companies and clubs." },
     ],
-    coaching: "TCT training plans →",
-    coachingText: "Designed by Benjamín Moya, with advice from me.",
+    coaching: "TCT coaching →",
+    coachingText: "Led by Benjamín Moya, with advice from me.",
   },
 };
 
