@@ -98,7 +98,7 @@ export default function AboutPage({ lang }: { lang: Lang }) {
               className="object-cover"
             />
             <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 to-transparent">
-              <p className="m-0 text-sm text-white/85">Diego Moya Chamorro · Chile</p>
+              <p className="m-0 text-sm text-white/85">Diego Moya · Chile</p>
             </div>
           </div>
 

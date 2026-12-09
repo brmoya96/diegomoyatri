@@ -217,7 +217,7 @@ export default function Footer({ lang = "es" }: { lang?: Lang }) {
         </div>
 
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-xs text-white/45">
-          <p className="m-0">© {new Date().getFullYear()} Diego Moya Chamorro · {tx.rights}</p>
+          <p className="m-0">© {new Date().getFullYear()} Diego Moya · {tx.rights}</p>
           <Link href={href("legal", lang)} className="text-white/55 hover:text-white no-underline transition-colors">
             {tx.legal}
           </Link>
