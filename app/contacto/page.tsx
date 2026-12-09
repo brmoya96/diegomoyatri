@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "../lib/seo";
 import Header from "../components/Header";
+
+export const metadata: Metadata = pageMetadata(
+  "/contacto",
+  "Contacto",
+  "Contacta a Diego Moya para auspicios, prensa, eventos o coaching.",
+);
+
 
 const inputStyle = {
   padding: "14px 16px",
@@ -33,7 +42,7 @@ export default function ContactoPage() {
           }}
         >
           <form
-            action="https://formspree.io/f/maqqzowz" // ⬅️ AQUÍ VA TU URL REAL
+            action="https://formspree.io/f/maqqzowz"
             method="POST"
             style={{
               width: "100%",

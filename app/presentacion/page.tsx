@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "../lib/seo";
 import Header from "../components/Header";
+
+export const metadata: Metadata = pageMetadata(
+  "/presentacion",
+  "Presentación",
+  "Conoce la historia de Diego Moya: 17 años en el triatlón, olímpico en París 2024 y con la mira puesta en Los Ángeles 2028 y la distancia larga.",
+);
+
 
 export default function PresentacionPage() {
   return (

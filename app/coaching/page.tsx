@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "../lib/seo";
 import Header from "../components/Header";
+
+export const metadata: Metadata = pageMetadata(
+  "/coaching",
+  "Coaching",
+  "Planes de entrenamiento y acompañamiento de triatlón con Diego Moya. Próximamente; escríbele desde contacto para más información.",
+);
+
 
 export default function CoachingPage() {
   return (

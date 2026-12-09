@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 
-const FORMSPREE_URL = "https://formspree.io/f/xlggkboz"; // <-- PEGA AQUÍ tu endpoint real
+const FORMSPREE_URL = "https://formspree.io/f/xlggkboz";
 const TikTokIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
     <path d="M21 8.5a6.5 6.5 0 0 1-4.3-1.6v8.4a6 6 0 1 1-5.3-6V12a3 3 0 1 0 2.3 2.9V2h3a6.5 6.5 0 0 0 4.3 4.2v2.3Z" />
@@ -55,7 +55,6 @@ export default function Footer() {
           </p>
 
           <div style={{ marginTop: 20, display: "grid", gap: 8 }}>
-            <FooterLink href="https://linktr.ee/">→ Mi Linktree</FooterLink>
             <FooterLink href="https://www.instagram.com/dieg0_moya/">
               → Instagram
             </FooterLink>
@@ -64,6 +63,9 @@ export default function Footer() {
             </FooterLink>
             <FooterLink href="https://www.youtube.com/@DiegoMoyaTRI">
               → YouTube
+            </FooterLink>
+            <FooterLink href="https://www.tiktok.com/@dieg0_moya">
+              → TikTok
             </FooterLink>
           </div>
         </div>

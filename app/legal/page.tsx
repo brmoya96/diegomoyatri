@@ -1,17 +1,26 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "../lib/seo";
 import Header from "../components/Header";
+
+export const metadata: Metadata = pageMetadata(
+  "/legal",
+  "Legal",
+  "Cómo se recopilan, usan y resguardan los datos personales en el sitio de Diego Moya.",
+);
+
 
 export default function LegalPage() {
   return (
-    
+    <>
+    <Header />
     <main
-    
       style={{
         maxWidth: 980,
         margin: "0 auto",
         padding: "56px 24px",
         color: "white",
       }}
-    ><Header />
+    >
       <header style={{ marginBottom: 32 }}>
         <h1 style={{ fontSize: 40, fontWeight: 600, marginBottom: 10 }}>
           Legal
@@ -47,8 +56,8 @@ export default function LegalPage() {
             <h2 style={{ fontSize: 20, fontWeight: 600, marginBottom: 8 }}>
               Qué datos recopilamos
             </h2>
-            <ul style={{ opacity: 0.75, lineHeight: 1.8, paddingLeft: 1 }}>
-          Nombre y correo electrónico (cuando lo proporcionas).
+            <ul style={{ opacity: 0.75, lineHeight: 1.8, paddingLeft: 20 }}>
+              <li>Nombre y correo electrónico (cuando lo proporcionas).</li>
               <li>Mensajes y contenido enviado mediante formularios.</li>
       
             </ul>
@@ -85,5 +94,6 @@ export default function LegalPage() {
         </div>
       </section>
     </main>
+    </>
   );
 }
