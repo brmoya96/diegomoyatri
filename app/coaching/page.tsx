@@ -6,7 +6,7 @@ import Header from "../components/Header";
 export const metadata: Metadata = pageMetadata(
   "/coaching",
   "Coaching",
-  "Planes de entrenamiento de running, ciclismo y triatlón de Trimoyas Cycling Team (TCT): planes personalizados, carga en Intervals.icu y seguimiento semanal.",
+  "Planes de entrenamiento de running, ciclismo y triatlón de Trimoyas Cycling Team (TCT): planes personalizados, reunión con Diego Moya, entrenamientos en Intervals.icu y seguimiento.",
 );
 
 const disciplines = [
@@ -37,10 +37,14 @@ const disciplines = [
   },
 ];
 
-const features = [
-  { title: "Planes personalizados", desc: "Entrenamiento adaptado a tu nivel, objetivos y disponibilidad." },
-  { title: "Carga en Intervals.icu", desc: "Tus sesiones cargadas en Intervals.icu, listas para tu reloj o rodillo." },
-  { title: "Seguimiento semanal", desc: "Revisión de tu semana y ajustes según cómo vas respondiendo." },
+const levels = [
+  { name: "Base", items: ["Plan cargado mes a mes", "Feedback dos veces al mes"] },
+  { name: "Pro", items: ["Plan personalizado", "Seguimiento semanal"] },
+];
+
+const included = [
+  { title: "Reunión con Diego Moya", desc: "Conversa directamente con Diego sobre tus objetivos y tu preparación." },
+  { title: "Todo en Intervals.icu", desc: "Tus entrenamientos cargados en Intervals.icu, listos para tu reloj o rodillo." },
 ];
 
 const card = {
@@ -92,7 +96,10 @@ export default function CoachingPage() {
                   >
                     <span style={{ opacity: 0.85 }}>{p.name}</span>
                     <span style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                      <strong style={{ fontSize: 20 }}>{p.price}</strong>
+                      <strong style={{ fontSize: 20 }}>
+                        {p.price}
+                        <span style={{ fontSize: 13, fontWeight: 400, opacity: 0.6 }}>/mes</span>
+                      </strong>
                       <Link
                         href={`/contacto?plan=${encodeURIComponent(`${d.name} ${p.name}`)}`}
                         style={{
@@ -114,10 +121,24 @@ export default function CoachingPage() {
           ))}
         </div>
 
-        {/* QUÉ INCLUYE */}
+        {/* QUÉ INCLUYE CADA NIVEL */}
+        <h2 style={{ fontSize: 28, margin: "44px 0 16px" }}>¿Qué incluye cada plan?</h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 18 }}>
+          {levels.map((l) => (
+            <div key={l.name} style={card}>
+              <div style={{ fontWeight: 700, fontSize: 20 }}>{l.name}</div>
+              <ul style={{ margin: "10px 0 0", paddingLeft: 20, opacity: 0.8, lineHeight: 1.8 }}>
+                {l.items.map((i) => (
+                  <li key={i}>{i}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
         <h2 style={{ fontSize: 28, margin: "44px 0 16px" }}>Todos los planes incluyen</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 18 }}>
-          {features.map((f) => (
+          {included.map((f) => (
             <div key={f.title} style={card}>
               <div style={{ fontWeight: 700, fontSize: 17 }}>{f.title}</div>
               <p style={{ margin: "8px 0 0", opacity: 0.75, lineHeight: 1.6 }}>{f.desc}</p>
@@ -126,7 +147,7 @@ export default function CoachingPage() {
         </div>
 
         <p style={{ marginTop: 32, opacity: 0.8 }}>
-          Precios en pesos chilenos.{" "}
+          Precios mensuales en pesos chilenos.{" "}
           <Link href="/contacto?plan=TCT" style={{ color: "white" }}>
             Escríbenos
           </Link>{" "}

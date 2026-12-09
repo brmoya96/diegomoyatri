@@ -30,14 +30,6 @@ const partners = [
     cta: { href: "https://www.subaru.cl/", label: "Ver Subaru" },
   },
   {
-    key: "z2",
-    name: "Z2",
-    logo: "/sponsors/z2.png",
-    text: "Z2 es parte esencial de mi preparación y competencia. Su enfoque en nutrición deportiva de alto rendimiento me permite optimizar cada entrenamiento y carrera, asegurando energía, recuperación y consistencia en los momentos decisivos.",
-    photo: "/partners/z2.jpg",
-    cta: { href: "https://www.z2alwayschasingcl.com/", label: "Ver Z2" },
-  },
-  {
     key: "alemanasport",
     name: "ALEMANA SPORT",
     logo: "/sponsors/alemana-sport.png",
@@ -103,7 +95,7 @@ export default function PartnersPage() {
             }}
           >
             <div
-              className="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
+              className="grid-cols-2 sm:grid-cols-4 lg:grid-cols-7"
               style={{
                 display: "grid",
                 gap: 12,
@@ -173,14 +165,11 @@ export default function PartnersPage() {
             return (
               <div
                 key={p.key}
-                id={p.key} // 👈 destino para el click del logo
-                className="partner-card"
+                id={p.key} // destino para el click del logo
+                className="grid grid-cols-1 items-center lg:grid-cols-12"
                 style={{
-                  scrollMarginTop: 140, // 👈 para que no quede tapado por el header
-                  display: "grid",
+                  scrollMarginTop: 140, // para que no quede tapado por el header
                   gap: 18,
-                  alignItems: "center",
-                  gridTemplateColumns: "repeat(12, minmax(0, 1fr))",
                   padding: 18,
                   borderRadius: 18,
                   border: "1px solid rgba(255,255,255,.12)",
@@ -189,15 +178,12 @@ export default function PartnersPage() {
               >
                 {/* FOTO */}
                 <div
-                  className="partner-photo"
+                  className={`min-h-[220px] lg:col-span-7 lg:min-h-[320px] ${reverse ? "lg:order-2" : "lg:order-1"}`}
                   style={{
-                    gridColumn: "span 7 / span 7",
-                    order: reverse ? 2 : 1,
                     borderRadius: 16,
                     overflow: "hidden",
                     border: "1px solid rgba(255,255,255,.10)",
                     background: "rgba(255,255,255,.04)",
-                    minHeight: 320,
                     position: "relative",
                   }}
                 >
@@ -228,14 +214,12 @@ export default function PartnersPage() {
 
                 {/* TEXTO */}
                 <div
-                  className="partner-text"
+                  className={`min-w-0 lg:col-span-5 ${reverse ? "lg:order-1" : "lg:order-2"}`}
                   style={{
-                    gridColumn: "span 5 / span 5",
-                    order: reverse ? 1 : 2,
                     padding: 8,
                   }}
                 >
-                  <h3 style={{ fontSize: 40, fontWeight: 600, margin: 0 }}>
+                  <h3 style={{ fontSize: "clamp(28px, 7vw, 40px)", fontWeight: 600, margin: 0, overflowWrap: "anywhere" }}>
                     {p.name}
                   </h3>
                   <p style={{ marginTop: 12, opacity: 0.8, lineHeight: 1.7 }}>
@@ -295,45 +279,7 @@ export default function PartnersPage() {
         </section>
       </main>
 
-      {/* ancla para "volver arriba" */}
-      <style jsx>{`
-        /* Evita overflow raro en desktop */
-        .partner-card {
-          width: 100%;
-        }
 
-        /* Desktop: 2 columnas siempre */
-        @media (min-width: 901px) {
-          .partner-card {
-            grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
-          }
-          .partner-photo {
-            grid-column: span 7 / span 7 !important;
-            order: 1;
-            min-height: 320px;
-          }
-          .partner-text {
-            grid-column: span 5 / span 5 !important;
-            order: 2;
-          }
-        }
-
-        /* Mobile: se apila */
-        @media (max-width: 900px) {
-          .partner-card {
-            grid-template-columns: 1fr !important;
-          }
-          .partner-photo {
-            grid-column: 1 / -1 !important;
-            order: 1 !important;
-            min-height: 220px;
-          }
-          .partner-text {
-            grid-column: 1 / -1 !important;
-            order: 2 !important;
-          }
-        }
-      `}</style> 
     </div>
   );
 }
