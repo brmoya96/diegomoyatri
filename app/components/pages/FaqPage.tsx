@@ -16,8 +16,8 @@ const t = {
       a: "Puedes escribir a través del formulario de contacto del sitio. Respondo en el menor plazo posible, especialmente para solicitudes relacionadas con entrenamientos, eventos o colaboraciones.",
     },
     {
-      q: "¿Publicas planes o contenido de entrenamiento?",
-      a: "Sí. El sitio puede incluir contenido informativo y recursos generales. Cuando existan servicios o asesorías específicas, se indicarán sus alcances, condiciones y forma de trabajo en la sección correspondiente.",
+      q: "¿Ofreces coaching?",
+      a: "El coaching de running, ciclismo y triatlón es de Trimoyas Cycling Team (TCT) y está a cargo de mi hermano Benjamín Moya. Yo reviso el coaching y aporto asesorías y consejos desde mi experiencia como deportista. Los detalles y precios están en la sección Coaching.",
     },
     {
       q: "¿Cómo se gestionan mis datos?",
@@ -39,8 +39,8 @@ const t = {
         a: "Use the contact form on this site. I reply as soon as I can, especially to requests about training, events or partnerships. English and Spanish are both welcome.",
       },
       {
-        q: "Do you offer training plans?",
-        a: "Yes. Through Trimoyas Cycling Team (TCT) I offer online running, cycling and triathlon plans. You'll find the details and prices on the Coaching page.",
+        q: "Do you offer coaching?",
+        a: "Online running, cycling and triathlon coaching is offered by Trimoyas Cycling Team (TCT) and led by my brother Benjamín Moya. I review the coaching and contribute advice from my experience as an athlete. Details and prices are on the Coaching page.",
       },
       {
         q: "How is my data handled?",

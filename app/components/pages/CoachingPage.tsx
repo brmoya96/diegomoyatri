@@ -33,52 +33,48 @@ const disciplines = [
 
 const t = {
   es: {
-    title: "Planes de entrenamiento",
-    intro: "Running, ciclismo y triatlón, con mi experiencia y el equipo TCT.",
+    title: "Coaching TCT",
+    intro: "Coaching de running, ciclismo y triatlón de Trimoyas Cycling Team, a cargo de Benjamín Moya. Yo aporto asesorías y consejos desde mi experiencia como deportista.",
     follow: "Síguenos en Instagram @tct_cycling",
     names: { Running: "Running", Ciclismo: "Ciclismo", Triatlón: "Triatlón" } as Record<string, string>,
     perMonth: "/mes",
     want: "Lo quiero",
-    whatTitle: "¿Qué incluye cada plan?",
+    whatTitle: "¿Qué incluye cada modalidad?",
     levels: [
-      { name: "Base", items: ["Plan cargado mes a mes", "Feedback dos veces al mes"] },
-      { name: "Pro", items: ["Plan personalizado", "Seguimiento semanal"] },
+      { name: "Base", items: ["Entrenamientos cargados mes a mes", "Feedback dos veces al mes"] },
+      { name: "Pro", items: ["Entrenamiento personalizado", "Seguimiento semanal"] },
     ],
-    allTitle: "Todos los planes incluyen",
+    allTitle: "Todas las modalidades incluyen",
     included: [
-      { title: "Reunión conmigo", desc: "Conversamos directamente sobre tus objetivos y tu preparación." },
+      { title: "Coaching de Benjamín Moya", desc: "Benjamín arma y ajusta tus entrenamientos según tus objetivos, tu nivel y tu tiempo disponible. Todo el coaching es revisado y asesorado por Diego." },
+      { title: "Asesoría con Diego", desc: "Una conversación conmigo para compartirte consejos desde lo que he vivido como deportista: carreras, equipamiento, viajes y mentalidad." },
       { title: "Todo en Intervals.icu", desc: "Tus entrenamientos cargados en Intervals.icu, listos para tu reloj o rodillo." },
     ],
-    whoTitle: "¿Quién arma tus planes?",
-    whoText:
-      "Quiero ser transparente: no soy profesor ni tengo estudios formales en entrenamiento. Lo que te entrego son más de 18 años de experiencia como deportista, compitiendo y entrenando al más alto nivel. Cada plan lo converso y lo reviso con mi hermano, Benjamín Moya, que sí tiene los estudios.",
     prices: "Precios mensuales en pesos chilenos.",
-    writeMe: "Escríbeme",
-    doubts: "si tienes dudas sobre qué plan te conviene.",
+    writeMe: "Escríbenos",
+    doubts: "si tienes dudas sobre qué modalidad te conviene.",
   },
   en: {
-    title: "Training plans",
-    intro: "Running, cycling and triathlon coaching, backed by my experience and the TCT team. Plans are delivered online, so you can train with me from anywhere.",
+    title: "TCT coaching",
+    intro: "Online running, cycling and triathlon coaching from Trimoyas Cycling Team, led by Benjamín Moya. I contribute advice and guidance from my experience as an athlete.",
     follow: "Follow us on Instagram @tct_cycling",
     names: { Running: "Running", Ciclismo: "Cycling", Triatlón: "Triathlon" } as Record<string, string>,
     perMonth: "/month",
     want: "I want it",
-    whatTitle: "What does each plan include?",
+    whatTitle: "What does each option include?",
     levels: [
       { name: "Base", items: ["A new training block loaded every month", "Feedback twice a month"] },
-      { name: "Pro", items: ["Fully personalized plan", "Weekly follow-up"] },
+      { name: "Pro", items: ["Fully personalized training", "Weekly follow-up"] },
     ],
-    allTitle: "Every plan includes",
+    allTitle: "Every option includes",
     included: [
-      { title: "A call with me", desc: "We talk one-on-one about your goals and your preparation." },
+      { title: "Coaching by Benjamín Moya", desc: "Benjamín builds and adjusts your training around your goals, your level and the time you have. All coaching is reviewed and advised on by Diego." },
+      { title: "An advisory call with Diego", desc: "A conversation with me where I share advice from my own experience as an athlete: racing, gear, travel and mindset." },
       { title: "Everything on Intervals.icu", desc: "Your workouts loaded on Intervals.icu, ready for your watch or smart trainer." },
     ],
-    whoTitle: "Who builds your plans?",
-    whoText:
-      "I want to be upfront: I'm not a certified coach and I don't have a formal degree in training. What I bring is more than 18 years of experience as an athlete, racing and training at the highest level. I discuss and review every plan with my brother, Benjamín Moya, who does have the formal training.",
     prices: "Monthly prices in Chilean pesos (CLP).",
-    writeMe: "Message me",
-    doubts: "if you're not sure which plan is right for you.",
+    writeMe: "Message us",
+    doubts: "if you're not sure which option is right for you.",
   },
 };
 
@@ -126,7 +122,7 @@ export default function CoachingPage({ lang }: { lang: Lang }) {
           {tx.follow}
         </a>
 
-        {/* PLANES POR DISCIPLINA */}
+        {/* MODALIDADES Y PRECIOS POR DISCIPLINA */}
         <div
           style={{
             marginTop: 32,
@@ -204,14 +200,6 @@ export default function CoachingPage({ lang }: { lang: Lang }) {
             </div>
           ))}
         </div>
-
-        {/* QUIÉN ARMA LOS PLANES */}
-        <section style={{ ...card, marginTop: 44, borderColor: "rgba(239,68,68,.35)", background: "rgba(239,68,68,.06)" }}>
-          <h2 style={{ fontSize: 24, margin: 0 }}>{tx.whoTitle}</h2>
-          <p style={{ margin: "12px 0 0", opacity: 0.85, lineHeight: 1.7, maxWidth: 820 }}>
-            {tx.whoText}
-          </p>
-        </section>
 
         <p style={{ marginTop: 32, opacity: 0.8 }}>
           {tx.prices}{" "}
